@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Dev mode in one command: FastAPI backend + Vite dev server (hot reload).
-# Usage: ./dev.sh [port]   (default port: 8001)
+# Usage: ./scripts/dev.sh [port]   (default port: 8001)
 set -euo pipefail
 
 PORT="${1:-8001}"
-ROOT="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 cleanup() {
   kill "$BACKEND_PID" "$FRONTEND_PID" 2>/dev/null || true

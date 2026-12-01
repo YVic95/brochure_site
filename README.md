@@ -19,11 +19,11 @@ Brochure site: a Vue 3 + Vite frontend served by a FastAPI backend.
 One command (backend on `:8001` + Vite with hot reload on `:5173`):
 
 ```bash
-./dev.sh        # backend on :8001
-./dev.sh 8002   # or any free port
+./scripts/dev.sh        # backend on :8001
+./scripts/dev.sh 8002   # or any free port
 ```
 
-`dev.sh` installs frontend deps if missing, boots uvicorn, and starts
+`scripts/dev.sh` installs frontend deps if missing, boots uvicorn, and starts
 `npm run dev` with the `/api` proxy pointed at the backend port.
 `Ctrl+C` stops both. Manual equivalent:
 
@@ -54,11 +54,19 @@ committed.
 
 ## Run the server
 
-The backend serves `frontend/dist/` (build first, see above) plus the API:
+The backend serves `frontend/dist/` (build first, see above) plus the API.
+One command (builds, then serves with 4 workers on `0.0.0.0`):
 
 ```bash
-# from the repo root
-uvicorn backend.main:app --port 8000
+./scripts/prod.sh        # port 8000
+./scripts/prod.sh 8001   # or any free port (WORKERS=2 ./scripts/prod.sh for workers)
+```
+
+Manual equivalent (from the repo root):
+
+```bash
+(cd frontend && npm run build)
+uvicorn backend.main:app --host 0.0.0.0 --port 8000 --workers 4
 ```
 
 - App: http://localhost:8000/ (static files from `dist/`, unknown routes fall
