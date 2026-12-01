@@ -1,6 +1,6 @@
 # Brochure Site
 
-Brochure site for Carbonex: a Vue 3 + Vite frontend served by a FastAPI backend.
+Brochure site: a Vue 3 + Vite frontend served by a FastAPI backend.
 
 ## Layout
 

@@ -1,6 +1,6 @@
 <template>
   <header class="navbar">
-    <a href="#" class="brand">CARBONEX</a>
+    <a href="#" class="brand">LinguaGatto</a>
     <nav class="links" aria-label="Primary">
       <a href="#">ABOUT US</a>
       <a href="#">SERVICES</a>
