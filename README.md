@@ -16,10 +16,20 @@ Brochure site: a Vue 3 + Vite frontend served by a FastAPI backend.
 
 ## Frontend dev
 
+One command (backend on `:8001` + Vite with hot reload on `:5173`):
+
 ```bash
-cd frontend
-npm install
-npm run dev      # http://localhost:5173, /api/* proxied to http://localhost:8000
+./dev.sh        # backend on :8001
+./dev.sh 8002   # or any free port
+```
+
+`dev.sh` installs frontend deps if missing, boots uvicorn, and starts
+`npm run dev` with the `/api` proxy pointed at the backend port.
+`Ctrl+C` stops both. Manual equivalent:
+
+```bash
+uvicorn backend.main:app --port 8001
+cd frontend && BACKEND_PORT=8001 npm run dev
 ```
 
 ## Build
