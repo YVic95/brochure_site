@@ -23,13 +23,13 @@ export default {
   align-items: center;
   justify-content: space-between;
   padding: 1.25rem 2.5rem;
-  background: #ffffff;
+  background: var(--color-white);
 }
 
 .brand {
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: #2e2e3a;
+  color: var(--color-ink);
   text-decoration: none;
 }
 
@@ -42,11 +42,11 @@ export default {
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #2e2e3a;
+  color: var(--color-ink);
   text-decoration: none;
 }
 
 .links a:hover {
-  color: #a78bba;
+  color: var(--color-lavender);
 }
 </style>

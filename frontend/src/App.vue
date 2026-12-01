@@ -22,10 +22,10 @@ export default {
 
 <style scoped>
 .page {
-  font-family: 'Nunito', 'Avenir', 'Helvetica Neue', Arial, sans-serif;
-  color: #2e2e3a;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
   min-height: 100vh;
-  background: #ffffff;
+  background: var(--color-white);
 }
 
 main {

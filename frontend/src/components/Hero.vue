@@ -40,19 +40,19 @@ export default {
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #a78bba;
+  color: var(--color-lavender);
   margin: 0 0 0.5rem;
 }
 
 .title {
   font-size: 3rem;
   line-height: 1.05;
-  color: #2e2e3a;
+  color: var(--color-ink);
   margin: 0 0 1rem;
 }
 
 .subtitle {
-  color: #2e2e3a;
+  color: var(--color-ink);
   opacity: 0.75;
   margin: 0 0 1.5rem;
 }
@@ -71,13 +71,13 @@ export default {
 }
 
 .cta-primary {
-  background: #8fbf00;
-  color: #ffffff;
+  background: var(--color-lime);
+  color: var(--color-white);
 }
 
 .cta-secondary {
-  border: 2px solid #a78bba;
-  color: #2e2e3a;
+  border: 2px solid var(--color-lavender);
+  color: var(--color-ink);
 }
 
 .hero-art {
@@ -90,6 +90,6 @@ export default {
   width: 22rem;
   height: 22rem;
   border-radius: 46% 54% 52% 48% / 48% 46% 54% 52%;
-  background: #a78bba;
+  background: var(--color-lavender);
 }
 </style>
