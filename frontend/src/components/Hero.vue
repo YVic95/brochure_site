@@ -2,7 +2,7 @@
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">Welcome</p>
-      <h1 class="title">Kitty Cat</h1>
+      <h1 class="title">Doña Gata</h1>
       <p class="subtitle">
         Placeholder hero copy — full mock copy lands with the brochure slice.
       </p>
