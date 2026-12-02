@@ -27,8 +27,8 @@ export default {
   background: var(--color-white);
 }
 
-/* Purple wave border: widen the upper-left edge where it meets the header,
-   then taper back into the existing S-curve. */
+/* Purple wave border: offset layer behind chalk, same S-curve shifted
+   toward the white side so ~24-48px peeks out along the diagonal. */
 .hero::before {
   content: "";
   position: absolute;
@@ -63,13 +63,13 @@ export default {
     32.8% 34.6%,
     30.5% 30%,
     28% 25.7%,
-    25.1% 24.2%,
-    21.7% 21.1%,
-    17.8% 19%,
-    13.4% 17.1%,
-    8.2% 15.2%,
-    2.2% 13.8%,
-    -4.7% 10.8%
+    25.1% 21.6%,
+    21.7% 17.9%,
+    17.8% 14.7%,
+    13.4% 11.9%,
+    8.2% 9.5%,
+    2.2% 7.8%,
+    -4.7% 6.6%
   );
 }
 
