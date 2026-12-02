@@ -114,14 +114,6 @@ export default {
   color: var(--color-white);
 }
 
-@media (min-width: 769px) {
-  .navbar {
-    /* Stack above the hero so the hero's -1px pull-up underlaps
-       with zero seam. Desktop only; no visual change. */
-    z-index: 10;
-  }
-}
-
 @media (max-width: 768px) {
   .navbar {
     grid-template-columns: 1fr;
