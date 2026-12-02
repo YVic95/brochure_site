@@ -1,6 +1,5 @@
 <template>
   <section class="hero">
-    <img class="hero-blob" src="../assets/hero-blob.png" alt="" aria-hidden="true" />
     <div class="hero-copy">
       <p class="greeting">Welcome</p>
       <h1 class="title">Do&ntilde;a Gata,</h1>
@@ -33,15 +32,6 @@ export default {
     url('../assets/chalkboard-texture.png');
   background-size: 512px 512px;
   background-repeat: repeat;
-}
-
-.hero-blob {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  width: auto;
-  pointer-events: none;
 }
 
 .hero-copy {
@@ -126,12 +116,6 @@ export default {
     min-height: 0;
     display: flex;
     flex-direction: column;
-  }
-
-  .hero-blob {
-    position: relative;
-    width: 100%;
-    height: auto;
   }
 
   .hero-copy {
