@@ -122,8 +122,10 @@ export default {
 .hero-copy {
   position: relative;
   z-index: 2;
-  /* Track the %-scaled wave: same relative hug at every width, capped at
-     the 1440px design values. Plain fallbacks first for old browsers. */
+  /* Width tracks the %-scaled wave (same relative hug at every width,
+     capped at the 1440px values); the top offset is fixed so the copy
+     sits at the same height in the wedge, with an svh cap so squat
+     viewports push it down into the wider part of the wedge. */
   max-width: 30rem;
   max-width: min(30rem, 33vw);
   padding: 20.5% 0 0 7.3%;
@@ -209,20 +211,25 @@ export default {
     flex-direction: column;
     /* Reveal the flat chalk band above the card: content starts at the
        band's bottom edge, card pulled 3rem up over it (stacked overlap).
-       Without this the card sits at y=0 and hides the band entirely. */
+       Without this the card sits at y=0 and hides the band entirely.
+       --band is the single source for the flat-band geometry below. */
+    --band: 326px;
     padding-top: 326px;
+    padding-top: var(--band);
   }
 
   /* Mobile: no diagonal — flat chalk band with purple border underneath. */
   .hero::before {
     inset: 0 0 auto 0;
     height: 360px;
+    height: calc(var(--band) + 34px);
     clip-path: none;
   }
 
   .hero::after {
     inset: 0 0 auto 0;
     height: 326px;
+    height: var(--band);
     clip-path: none;
   }
 
