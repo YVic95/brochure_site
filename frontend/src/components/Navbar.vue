@@ -36,7 +36,7 @@ export default {
   background-image:
     /* dense matte sandpaper grain (tileable inline noise, no asset) */
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.4'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, var(--color-wave-top) 0%, var(--color-wave-mid) 45%, var(--color-wave-low) 100%);
+    linear-gradient(90deg, var(--color-wave-top) 0%, var(--color-wave-mid) 45%, var(--color-wave-low) 100%);
   background-size: 180px 180px, 100% 100%;
   background-repeat: repeat, no-repeat;
 }
