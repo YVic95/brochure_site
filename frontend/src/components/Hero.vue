@@ -1,5 +1,14 @@
 <template>
   <section class="hero">
+    <svg class="wave-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="hero-chalkboard-clip" clipPathUnits="objectBoundingBox">
+          <path
+            d="M .11 0 H 1 V 1 L .908 .97 L .828 .936 L .757 .897 L .695 .855 L .642 .81 L .596 .762 L .557 .712 L .523 .661 L .494 .608 L .468 .555 L .446 .501 L .425 .448 L .405 .395 L .386 .343 L .366 .294 L .344 .246 L .319 .201 L .291 .159 C .27 .13 .15 .01 .11 0 Z"
+          />
+        </clipPath>
+      </defs>
+    </svg>
     <div class="hero-copy">
       <p class="greeting">Welcome</p>
       <h1 class="title">Do&ntilde;a Gata,</h1>
@@ -27,6 +36,12 @@ export default {
   background: var(--color-white);
 }
 
+.wave-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
 /* Purple wave border: offset layer behind chalk, same S-curve shifted
    toward the white side so ~24-48px peeks out along the diagonal. */
 .hero::before {
@@ -38,7 +53,7 @@ export default {
   background-image:
     /* dense matte sandpaper grain (tileable inline noise, no asset) */
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.4'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, var(--color-wave-top) 0%, var(--color-wave-mid) 45%, var(--color-wave-low) 100%);
+    linear-gradient(180deg, var(--color-wave-top) 20%, var(--color-wave-mid) 45%, var(--color-wave-low) 100%);
   background-size: 180px 180px, 100% 100%;
   background-repeat: repeat, no-repeat;
   clip-path: polygon(
@@ -73,8 +88,8 @@ export default {
   );
 }
 
-/* Chalkboard wave: teal + tileable texture only, S-curve diagonal
-   anchored left-top (0,0) -> right-bottom (100%,100%). */
+/* Chalkboard wave: teal + tileable texture only. A cubic upper-left
+   edge lets the border emerge beneath the header without a bulge. */
 .hero::after {
   content: "";
   position: absolute;
@@ -89,35 +104,7 @@ export default {
     url('../assets/chalkboard-texture.png');
   background-size: 512px 512px;
   background-repeat: repeat;
-  clip-path: polygon(
-    0% 0%,
-    100% 0%,
-    100% 100%,
-    90.8% 97%,
-    82.8% 93.6%,
-    75.7% 89.7%,
-    69.5% 85.5%,
-    64.2% 81%,
-    59.6% 76.2%,
-    55.7% 71.2%,
-    52.3% 66.1%,
-    49.4% 60.8%,
-    46.8% 55.5%,
-    44.6% 50.1%,
-    42.5% 44.8%,
-    40.5% 39.5%,
-    38.6% 34.3%,
-    36.6% 29.4%,
-    34.4% 24.6%,
-    31.9% 20.1%,
-    29.1% 15.9%,
-    25.9% 12.1%,
-    22.1% 8.7%,
-    17.8% 5.7%,
-    12.7% 3.2%,
-    6.8% 1.3%,
-    0% 0%
-  );
+  clip-path: url(#hero-chalkboard-clip);
 }
 
 .hero-copy {
