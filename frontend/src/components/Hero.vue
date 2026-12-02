@@ -1,19 +1,15 @@
 <template>
   <section class="hero">
+    <img class="hero-blob" src="../assets/hero-blob.png" alt="" aria-hidden="true" />
     <div class="hero-copy">
-      <p class="eyebrow">Welcome</p>
-      <h1 class="title">Doña Gata</h1>
+      <p class="greeting">Welcome</p>
+      <h1 class="title">Do&ntilde;a Gata,</h1>
       <p class="subtitle">
-        Placeholder hero copy — full mock copy lands with the brochure slice.
+        teacher that will teach you Spanish in the way you have never imagined!
       </p>
-      <div class="ctas">
-        <a href="#" class="cta cta-primary">Get Started</a>
-        <a href="#" class="cta cta-secondary">Learn More</a>
-      </div>
+      <a href="#" class="cta">START LEARNING SPANISH</a>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="blob"></div>
-    </div>
+    <img class="hero-cat" src="../assets/cat.png" alt="Black cat sitting" />
   </section>
 </template>
 
@@ -25,71 +21,148 @@ export default {
 
 <style scoped>
 .hero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 3rem 2.5rem 4rem;
+  position: relative;
+  overflow: hidden;
+  height: 860px;
+  background-color: var(--color-chalkboard);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--color-chalkboard) 82%, transparent),
+      color-mix(in srgb, var(--color-chalkboard) 82%, transparent)
+    ),
+    url('../assets/chalkboard-texture.png');
+  background-size: 512px 512px;
+  background-repeat: repeat;
+}
+
+.hero-blob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  pointer-events: none;
 }
 
 .hero-copy {
-  max-width: 32rem;
+  position: relative;
+  z-index: 2;
+  max-width: 30rem;
+  padding: 20.5% 0 0 7.3%;
 }
 
-.eyebrow {
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+.greeting {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1.1;
   color: var(--color-lavender);
-  margin: 0 0 0.5rem;
 }
 
 .title {
-  font-size: 3rem;
-  line-height: 1.05;
+  margin: 0 0 1.25rem;
+  font-size: 5.5rem;
+  font-weight: 800;
+  line-height: 1.02;
   color: var(--color-ink);
-  margin: 0 0 1rem;
 }
 
 .subtitle {
+  margin: 0 0 2.25rem;
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.35;
   color: var(--color-ink);
-  opacity: 0.75;
-  margin: 0 0 1.5rem;
-}
-
-.ctas {
-  display: flex;
-  gap: 1rem;
 }
 
 .cta {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
+  padding: 1.1rem 2.6rem;
   border-radius: 999px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.cta-primary {
   background: var(--color-lime);
   color: var(--color-white);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.cta-secondary {
-  border: 2px solid var(--color-lavender);
-  color: var(--color-ink);
+.cta:hover {
+  filter: brightness(0.94);
 }
 
-.hero-art {
-  flex: 1;
-  display: flex;
-  justify-content: center;
+.hero-cat {
+  position: absolute;
+  z-index: 1;
+  left: 45.8%;
+  top: 37.5%;
+  height: 64.7%;
+  width: auto;
+  object-fit: contain;
 }
 
-.blob {
-  width: 22rem;
-  height: 22rem;
-  border-radius: 46% 54% 52% 48% / 48% 46% 54% 52%;
-  background: var(--color-lavender);
+@media (max-width: 1100px) {
+  .hero-copy {
+    max-width: 26rem;
+  }
+
+  .greeting {
+    font-size: 2.25rem;
+  }
+
+  .title {
+    font-size: 4.25rem;
+  }
+
+  .subtitle {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-blob {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-copy {
+    max-width: none;
+    margin: -3rem 1rem 0;
+    padding: 2.5rem 1.5rem;
+    background: var(--color-white);
+    border-radius: 1.25rem;
+    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.35);
+  }
+
+  .greeting {
+    font-size: 1.9rem;
+  }
+
+  .title {
+    font-size: 3.25rem;
+  }
+
+  .subtitle {
+    font-size: 1.3rem;
+  }
+
+  .hero-cat {
+    position: relative;
+    left: auto;
+    top: auto;
+    display: block;
+    height: 380px;
+    margin: 0 auto;
+    padding-bottom: 1rem;
+  }
 }
 </style>
