@@ -22,7 +22,63 @@ export default {
 .hero {
   position: relative;
   overflow: hidden;
-  height: 860px;
+  flex: 1;
+  min-height: 0;
+  background: var(--color-white);
+}
+
+/* Purple wave border: offset layer behind chalk, same S-curve shifted
+   toward the white side so ~24-48px peeks out along the diagonal. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--color-header-mid);
+  background-image:
+    /* fine uniform film grain (tileable inline noise, no asset) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  background-repeat: repeat;
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 100%,
+    97.8% 103.1%,
+    88.5% 100.3%,
+    80.3% 97%,
+    73.2% 93.3%,
+    66.9% 89.2%,
+    61.5% 84.8%,
+    56.8% 80.2%,
+    52.8% 75.4%,
+    49.3% 70.3%,
+    46.2% 65.2%,
+    43.6% 60%,
+    41.2% 54.8%,
+    39% 49.6%,
+    37% 44.5%,
+    34.9% 39.5%,
+    32.8% 34.6%,
+    30.5% 30%,
+    28% 25.7%,
+    25.1% 21.6%,
+    21.7% 17.9%,
+    17.8% 14.7%,
+    13.4% 11.9%,
+    8.2% 9.5%,
+    2.2% 7.8%,
+    -4.7% 6.6%
+  );
+}
+
+/* Chalkboard wave: teal + tileable texture only, S-curve diagonal
+   anchored left-top (0,0) -> right-bottom (100%,100%). */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   background-color: var(--color-chalkboard);
   background-image:
     linear-gradient(
@@ -32,6 +88,35 @@ export default {
     url('../assets/chalkboard-texture.png');
   background-size: 512px 512px;
   background-repeat: repeat;
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 100%,
+    90.8% 97%,
+    82.8% 93.6%,
+    75.7% 89.7%,
+    69.5% 85.5%,
+    64.2% 81%,
+    59.6% 76.2%,
+    55.7% 71.2%,
+    52.3% 66.1%,
+    49.4% 60.8%,
+    46.8% 55.5%,
+    44.6% 50.1%,
+    42.5% 44.8%,
+    40.5% 39.5%,
+    38.6% 34.3%,
+    36.6% 29.4%,
+    34.4% 24.6%,
+    31.9% 20.1%,
+    29.1% 15.9%,
+    25.9% 12.1%,
+    22.1% 8.7%,
+    17.8% 5.7%,
+    12.7% 3.2%,
+    6.8% 1.3%,
+    0% 0%
+  );
 }
 
 .hero-copy {
@@ -69,7 +154,7 @@ export default {
   display: inline-block;
   padding: 1.1rem 2.6rem;
   border-radius: 999px;
-  background: var(--color-lime);
+  background: var(--color-chalkboard);
   color: var(--color-white);
   font-size: 1.05rem;
   font-weight: 700;
@@ -116,6 +201,19 @@ export default {
     min-height: 0;
     display: flex;
     flex-direction: column;
+  }
+
+  /* Mobile: no diagonal — flat chalk band with purple border underneath. */
+  .hero::before {
+    inset: 0 0 auto 0;
+    height: 360px;
+    clip-path: none;
+  }
+
+  .hero::after {
+    inset: 0 0 auto 0;
+    height: 326px;
+    clip-path: none;
   }
 
   .hero-copy {

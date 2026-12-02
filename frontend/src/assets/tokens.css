@@ -9,3 +9,7 @@
   --color-white: #ffffff;
   --font-sans: 'Nunito', 'Avenir', 'Helvetica Neue', Arial, system-ui, sans-serif;
 }
+
+body {
+  margin: 0;
+}
