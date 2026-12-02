@@ -122,8 +122,12 @@ export default {
 .hero-copy {
   position: relative;
   z-index: 2;
+  /* Track the %-scaled wave: same relative hug at every width, capped at
+     the 1440px design values. Plain fallbacks first for old browsers. */
   max-width: 30rem;
+  max-width: min(30rem, 33vw);
   padding: 20.5% 0 0 7.3%;
+  padding-top: min(18.5rem, 34svh);
 }
 
 .greeting {
@@ -178,10 +182,6 @@ export default {
 }
 
 @media (max-width: 1100px) {
-  .hero-copy {
-    max-width: 26rem;
-  }
-
   .greeting {
     font-size: 2.25rem;
   }
@@ -193,6 +193,12 @@ export default {
   .subtitle {
     font-size: 1.5rem;
   }
+
+  /* Shrink the nowrap pill so it stays inside the vw-capped column. */
+  .cta {
+    padding: 1rem 2rem;
+    font-size: 0.95rem;
+  }
 }
 
 @media (max-width: 768px) {
@@ -201,6 +207,10 @@ export default {
     min-height: 0;
     display: flex;
     flex-direction: column;
+    /* Reveal the flat chalk band above the card: content starts at the
+       band's bottom edge, card pulled 3rem up over it (stacked overlap).
+       Without this the card sits at y=0 and hides the band entirely. */
+    padding-top: 326px;
   }
 
   /* Mobile: no diagonal — flat chalk band with purple border underneath. */
