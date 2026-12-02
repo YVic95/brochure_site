@@ -25,6 +25,13 @@ export default {
   align-items: center;
   gap: 2rem;
   padding: 1.6rem 3rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.navbar,
+.navbar::before,
+.navbar::after {
   background-color: var(--color-wave-low);
   background-image:
     /* dense matte sandpaper grain (tileable inline noise, no asset) */
@@ -32,8 +39,6 @@ export default {
     linear-gradient(180deg, var(--color-wave-top) 0%, var(--color-wave-mid) 45%, var(--color-wave-low) 100%);
   background-size: 180px 180px, 100% 100%;
   background-repeat: repeat, no-repeat;
-  overflow: hidden;
-  isolation: isolate;
 }
 
 .navbar::before,
@@ -45,24 +50,10 @@ export default {
 }
 
 .navbar::before {
-  background-color: var(--color-wave-low);
-  background-image:
-    /* dense matte sandpaper grain (tileable inline noise, no asset) */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.4'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, var(--color-wave-top) 0%, var(--color-wave-mid) 45%, var(--color-wave-low) 100%);
-  background-size: 180px 180px, 100% 100%;
-  background-repeat: repeat, no-repeat;
   clip-path: polygon(0 0, 30% 0, 20% 100%, 0 100%);
 }
 
 .navbar::after {
-  background-color: var(--color-wave-low);
-  background-image:
-    /* dense matte sandpaper grain (tileable inline noise, no asset) */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.4'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, var(--color-wave-top) 0%, var(--color-wave-mid) 45%, var(--color-wave-low) 100%);
-  background-size: 180px 180px, 100% 100%;
-  background-repeat: repeat, no-repeat;
   clip-path: polygon(30% 0, 72% 0, 58% 100%, 20% 100%);
 }
 
