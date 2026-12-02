@@ -20,9 +20,6 @@ export default {
 <style scoped>
 .navbar {
   position: relative;
-  /* Stack above the hero so the hero's -1px pull-up underlaps
-     with zero seam. No visual change. */
-  z-index: 10;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -115,6 +112,14 @@ export default {
 .contact:hover {
   background: transparent;
   color: var(--color-white);
+}
+
+@media (min-width: 769px) {
+  .navbar {
+    /* Stack above the hero so the hero's -1px pull-up underlaps
+       with zero seam. Desktop only; no visual change. */
+    z-index: 10;
+  }
 }
 
 @media (max-width: 768px) {

@@ -21,14 +21,19 @@ export default {
 <style scoped>
 .hero {
   position: relative;
-  z-index: 0;
   overflow: hidden;
   flex: 1;
   min-height: 0;
-  /* Pull 1px under the navbar (which stacks above) so the purple
-     wave-border underlaps the header with zero seam. */
-  margin-top: -1px;
   background: var(--color-white);
+}
+
+@media (min-width: 769px) {
+  .hero {
+    /* Pull 1px under the navbar (which stacks above) so the purple
+       wave-border underlaps the header with zero seam. Desktop only. */
+    z-index: 0;
+    margin-top: -1px;
+  }
 }
 
 /* Purple wave border: offset layer behind chalk, same S-curve shifted
@@ -83,8 +88,8 @@ export default {
 }
 
 /* Chalkboard wave: teal + tileable texture only, S-curve diagonal.
-   Desktop top is a curved throat (left edge ~68px below header,
-   sloping to ~2px at the right) so only purple touches the header;
+   Desktop top is a curved throat (left edge ~66px below header,
+   curving to ~10px at the right) so only purple touches the header;
    the S-curve still runs left-top -> right-bottom. */
 .hero::after {
   content: "";
@@ -101,12 +106,14 @@ export default {
   background-size: 512px 512px;
   background-repeat: repeat;
   clip-path: polygon(
-    /* Curved throat: no flat full-width chalk strip. Top edge slopes
-       from ~68px below the header at the left edge to ~2px at the
+    /* Curved throat: no flat full-width chalk strip. Top edge curves
+       from ~66px below the header at the left edge to ~10px at the
        right, so only the purple border touches the header — ~60-80px
        thick at the left junction, tapering down the S-curve. */
-    0 68px,
-    100% 2px,
+    0 66px,
+    30% 34px,
+    60% 18px,
+    100% 10px,
     100% 100%,
     90.8% 97%,
     82.8% 93.6%,
@@ -135,7 +142,7 @@ export default {
        (white wedge clears the header, no white gap in the border). */
     40px 28px,
     16px 48px,
-    0 68px
+    0 66px
   );
 }
 
@@ -227,8 +234,6 @@ export default {
   .hero {
     height: auto;
     min-height: 0;
-    /* Desktop-only -1px pull-up reset: mobile keeps its exact layout. */
-    margin-top: 0;
     display: flex;
     flex-direction: column;
     /* Reveal the flat chalk band above the card: content starts at the
