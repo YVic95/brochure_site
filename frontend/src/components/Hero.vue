@@ -21,9 +21,13 @@ export default {
 <style scoped>
 .hero {
   position: relative;
+  z-index: 0;
   overflow: hidden;
   flex: 1;
   min-height: 0;
+  /* Pull 1px under the navbar (which stacks above) so the purple
+     wave-border underlaps the header with zero seam. */
+  margin-top: -1px;
   background: var(--color-white);
 }
 
@@ -32,7 +36,9 @@ export default {
 .hero::before {
   content: "";
   position: absolute;
-  inset: 0;
+  /* Extend 2px above the hero box (3px under the navbar with the
+     -1px pull-up) to guarantee the purple underlaps the header. */
+  inset: -2px 0 0 0;
   z-index: 0;
   background-color: var(--color-wave-low);
   background-image:
@@ -69,12 +75,17 @@ export default {
     13.4% 11.9%,
     8.2% 9.5%,
     2.2% 7.8%,
-    -4.7% 6.6%
+    /* Throat: dive down-left in px so the purple covers the left edge
+       to ~80px below the header at all hero heights (overlaps the
+       chalk throat, no white gap, ~60-80px visible thickness). */
+    -32px 84px
   );
 }
 
-/* Chalkboard wave: teal + tileable texture only, S-curve diagonal
-   anchored left-top (0,0) -> right-bottom (100%,100%). */
+/* Chalkboard wave: teal + tileable texture only, S-curve diagonal.
+   Desktop top is a curved throat (left edge ~68px below header,
+   sloping to ~2px at the right) so only purple touches the header;
+   the S-curve still runs left-top -> right-bottom. */
 .hero::after {
   content: "";
   position: absolute;
@@ -90,8 +101,12 @@ export default {
   background-size: 512px 512px;
   background-repeat: repeat;
   clip-path: polygon(
-    0% 0%,
-    100% 0%,
+    /* Curved throat: no flat full-width chalk strip. Top edge slopes
+       from ~68px below the header at the left edge to ~2px at the
+       right, so only the purple border touches the header — ~60-80px
+       thick at the left junction, tapering down the S-curve. */
+    0 68px,
+    100% 2px,
     100% 100%,
     90.8% 97%,
     82.8% 93.6%,
@@ -116,7 +131,11 @@ export default {
     17.8% 5.7%,
     12.7% 3.2%,
     6.8% 1.3%,
-    0% 0%
+    /* Throat curve back to the left edge: chalk sits below purple
+       (white wedge clears the header, no white gap in the border). */
+    40px 28px,
+    16px 48px,
+    0 68px
   );
 }
 
@@ -208,6 +227,8 @@ export default {
   .hero {
     height: auto;
     min-height: 0;
+    /* Desktop-only -1px pull-up reset: mobile keeps its exact layout. */
+    margin-top: 0;
     display: flex;
     flex-direction: column;
     /* Reveal the flat chalk band above the card: content starts at the

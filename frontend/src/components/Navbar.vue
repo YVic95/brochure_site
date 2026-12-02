@@ -20,6 +20,9 @@ export default {
 <style scoped>
 .navbar {
   position: relative;
+  /* Stack above the hero so the hero's -1px pull-up underlaps
+     with zero seam. No visual change. */
+  z-index: 10;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
