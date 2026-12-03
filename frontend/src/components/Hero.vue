@@ -209,8 +209,8 @@ export default {
 }
 
 .chalk-formula {
-  top: 21%;
-  left: 36.5%;
+  top: 19%;
+  left: 39.5%;
   transform: rotate(-4deg);
   color: var(--chalk-pink);
   font-size: clamp(1.25rem, 1.05rem + 1.1vw, 2rem);
@@ -218,7 +218,7 @@ export default {
 
 .chalk-hotel {
   top: 31%;
-  left: 40%;
+  left: 43%;
   transform: rotate(-7deg);
   color: var(--chalk-blue);
   font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.6rem);
@@ -244,7 +244,7 @@ export default {
 
 .sticker-arrow-red {
   top: 60%;
-  left: 75.5%;
+  left: 76%;
   width: 5.5%;
   transform: rotate(8deg);
 }
@@ -258,34 +258,34 @@ export default {
 
 .sticker-roses {
   top: 5%;
-  left: 28.5%;
+  left: 31.5%;
   width: 9.5%;
   transform: rotate(-6deg);
 }
 
 .sticker-arrow-beige {
   top: 56%;
-  left: 80.5%;
+  left: 82.5%;
   width: 5.5%;
   transform: rotate(10deg);
 }
 
 .sticker-house {
   top: 44%;
-  left: 86%;
+  left: 89%;
   width: 10.5%;
   transform: rotate(-2deg);
 }
 
 .sticker-compass {
-  top: 23%;
-  left: 57%;
+  top: 21%;
+  left: 65%;
   width: 4.5%;
   transform: rotate(6deg);
 }
 
 .sticker-train {
-  top: 75%;
+  top: 71%;
   left: 72%;
   width: 20%;
   transform: rotate(-2deg);
