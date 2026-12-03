@@ -406,8 +406,13 @@ export default {
 }
 
 /* Tablet 769-1100: keep art clear of the cat, inside the wave clip,
-   table readable. All % so 1024 tracks the 1440 layout. */
+   table readable. All % so 1024 tracks the 1440 layout. Cat shifts
+   left with the narrowing wave to stay on the wedge edge. */
 @media (max-width: 1100px) and (min-width: 769px) {
+  .hero-cat {
+    left: 43%;
+  }
+
   .chalk-formula {
     top: 18%;
     left: 41%;
