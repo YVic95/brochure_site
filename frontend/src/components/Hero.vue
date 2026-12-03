@@ -201,32 +201,32 @@ export default {
 }
 
 .chalk-date {
-  top: 5%;
-  left: 54%;
+  top: 8%;
+  left: 50%;
   transform: rotate(-6deg);
   color: var(--chalk-yellow);
   font-size: clamp(1.4rem, 1.2rem + 1.2vw, 2.3rem);
 }
 
 .chalk-formula {
-  top: 15%;
-  left: 46%;
+  top: 21%;
+  left: 36.5%;
   transform: rotate(-4deg);
   color: var(--chalk-pink);
   font-size: clamp(1.25rem, 1.05rem + 1.1vw, 2rem);
 }
 
 .chalk-hotel {
-  top: 26%;
-  left: 56%;
+  top: 31%;
+  left: 40%;
   transform: rotate(-7deg);
   color: var(--chalk-blue);
   font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.6rem);
 }
 
 .chalk-madrid {
-  top: 38%;
-  left: 70%;
+  top: 44%;
+  left: 66%;
   transform: rotate(-5deg);
   color: var(--chalk-yellow);
   font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.6rem);
@@ -243,51 +243,51 @@ export default {
 }
 
 .sticker-arrow-red {
-  top: 9%;
-  left: 42.5%;
-  width: 7%;
-  transform: rotate(-8deg);
+  top: 60%;
+  left: 75.5%;
+  width: 5.5%;
+  transform: rotate(8deg);
 }
 
 .sticker-girl-bed {
-  top: 43%;
-  left: 39.5%;
-  width: 11%;
-  transform: rotate(3deg);
+  top: 52%;
+  left: 67%;
+  width: 9.5%;
+  transform: rotate(2deg);
 }
 
 .sticker-roses {
-  top: 27%;
-  left: 44%;
-  width: 8%;
-  transform: rotate(-4deg);
+  top: 5%;
+  left: 28.5%;
+  width: 9.5%;
+  transform: rotate(-6deg);
 }
 
 .sticker-arrow-beige {
-  top: 73%;
-  left: 62.5%;
-  width: 4.5%;
+  top: 56%;
+  left: 80.5%;
+  width: 5.5%;
   transform: rotate(10deg);
 }
 
 .sticker-house {
-  top: 58%;
-  left: 79%;
-  width: 12%;
-  transform: rotate(-3deg);
+  top: 44%;
+  left: 86%;
+  width: 10.5%;
+  transform: rotate(-2deg);
 }
 
 .sticker-compass {
-  top: 42%;
-  left: 87%;
-  width: 9%;
+  top: 23%;
+  left: 57%;
+  width: 4.5%;
   transform: rotate(6deg);
 }
 
 .sticker-train {
-  top: 76%;
-  left: 66%;
-  width: 28%;
+  top: 75%;
+  left: 72%;
+  width: 20%;
   transform: rotate(-2deg);
 }
 
