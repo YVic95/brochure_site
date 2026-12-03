@@ -10,14 +10,56 @@
       </defs>
     </svg>
     <div class="hero-copy">
-      <p class="greeting">Welcome</p>
-      <h1 class="title">Do&ntilde;a Gata,</h1>
+      <p class="greeting">Meet</p>
+      <h1 class="title">Do&ntilde;a Gata</h1>
       <p class="subtitle">
         teacher that will teach you Spanish in the way you have never imagined!
       </p>
-      <a href="#" class="cta">START LEARNING SPANISH</a>
     </div>
     <img class="hero-cat" src="../assets/cat.png" alt="Black cat sitting" />
+    <div class="board-art" aria-hidden="true">
+      <span class="chalk chalk-date">10.01.2027</span>
+      <span class="chalk chalk-formula">a + el = al, a + la = a la</span>
+      <span class="chalk chalk-hotel">Llegamos al hotel</span>
+      <span class="chalk chalk-madrid">Voy a Madrid</span>
+      <img class="sticker sticker-arrow-red" src="../assets/stickers/arrow-red.png" alt="" />
+      <img class="sticker sticker-girl-bed" src="../assets/stickers/girl-bed.png" alt="" />
+      <img class="sticker sticker-roses" src="../assets/stickers/roses.png" alt="" />
+      <img class="sticker sticker-arrow-beige" src="../assets/stickers/arrow-beige.png" alt="" />
+      <img class="sticker sticker-house" src="../assets/stickers/house.png" alt="" />
+      <img class="sticker sticker-compass" src="../assets/stickers/compass.png" alt="" />
+      <img class="sticker sticker-train" src="../assets/stickers/train.png" alt="" />
+      <table class="chalk-table">
+        <thead>
+          <tr>
+            <th scope="col">Preposition</th>
+            <th scope="col">Combinations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-de">
+            <td>de</td>
+            <td>acordarse de, olvidarse de, depender de, tratar de, dejar de, acabar de</td>
+          </tr>
+          <tr class="row-en">
+            <td>en</td>
+            <td>pensar en, confiar en, insistir en</td>
+          </tr>
+          <tr class="row-con">
+            <td>con</td>
+            <td>so&ntilde;ar con, contar con, encontrarse con</td>
+          </tr>
+          <tr class="row-a">
+            <td>a</td>
+            <td>empezar a, aprender a, ayudar a, acostumbrarse a, jugar a</td>
+          </tr>
+          <tr class="row-por">
+            <td>por</td>
+            <td>preocuparse por, interesarse por</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 </template>
 
@@ -31,8 +73,10 @@ export default {
 .hero {
   position: relative;
   overflow: hidden;
+  overflow-x: clip;
   flex: 1;
   min-height: 0;
+  max-width: 100%;
   background: var(--color-white);
 }
 
@@ -109,7 +153,7 @@ export default {
 
 .hero-copy {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   /* Width tracks the %-scaled wave (same relative hug at every width,
      capped at the 1440px values); the top offset is fixed so the copy
      sits at the same height in the wedge, with an svh cap so squat
@@ -144,26 +188,201 @@ export default {
   color: var(--color-ink);
 }
 
-.cta {
-  display: inline-block;
-  padding: 1.1rem 2.6rem;
-  border-radius: 999px;
-  background: var(--color-chalkboard);
-  color: var(--color-white);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  white-space: nowrap;
+/* Chalk script text layer: static decoration, zero JS. Absolute %
+   positions fluid across 1024-1440+, clipped to the same wave as the
+   board so nothing spills onto the white copy side. Sits above the
+   board ::after (z 0), below .hero-cat (z 2). */
+.board-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  clip-path: url(#hero-chalkboard-clip);
 }
 
-.cta:hover {
-  filter: brightness(0.94);
+.chalk {
+  position: absolute;
+  margin: 0;
+  font-family: var(--font-chalk);
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  opacity: 0.9;
+  text-shadow:
+    0 0 1px currentColor,
+    0 0 6px rgba(255, 255, 255, 0.15);
+  /* Chalk grain: speckle mask for a dusty fill. */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0.8 0.8 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0.8 0.8 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 160px 160px;
+  mask-size: 160px 160px;
+}
+
+.chalk-date {
+  top: 8%;
+  left: 56%;
+  transform: rotate(-6deg);
+  color: var(--chalk-yellow);
+  font-size: clamp(1.4rem, 1.2rem + 1.2vw, 2.3rem);
+  font-size: clamp(1.4rem, 1.2rem + 1.2cqw, 2.3rem);
+}
+
+.chalk-formula {
+  top: 19%;
+  left: 39.5%;
+  transform: rotate(-4deg);
+  color: var(--chalk-pink);
+  font-size: clamp(1.25rem, 1.05rem + 1.1vw, 2rem);
+  font-size: clamp(1.25rem, 1.05rem + 1.1cqw, 2rem);
+}
+
+.chalk-hotel {
+  top: 31%;
+  left: 43%;
+  transform: rotate(-7deg);
+  color: var(--chalk-blue);
+  font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.6rem);
+  font-size: clamp(1.5rem, 1.25rem + 1.4cqw, 2.6rem);
+}
+
+.chalk-madrid {
+  top: 44%;
+  left: 64%;
+  transform: rotate(-5deg);
+  color: var(--chalk-yellow);
+  font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.6rem);
+  font-size: clamp(1.5rem, 1.25rem + 1.4cqw, 2.6rem);
+}
+
+/* Preposition table: real table element, top-right of the board. Thin
+   chalk grid (1px solid currentColor), hand-drawn feel via slight
+   rotate + chalk glow + 0.9 opacity. Outer frame is white; each body
+   row tints text (and its cell borders via currentColor) cycling the
+   chalk palette per mock. Fluid % + clamp() type, wraps inside its
+   width so nothing spills past the wave clip. Hidden on mobile with
+   the rest of .board-art. */
+.chalk-table {
+  position: absolute;
+  top: 1.5%;
+  left: 73.5%;
+  width: 23%;
+  max-width: 24%;
+  border-collapse: collapse;
+  transform: rotate(-1.5deg);
+  color: var(--color-white);
+  font-family: var(--font-chalk);
+  font-weight: 600;
+  font-size: clamp(0.6rem, 0.45rem + 0.55vw, 0.95rem);
+  font-size: clamp(0.6rem, 0.45rem + 0.55cqw, 0.95rem);
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  opacity: 0.9;
+  text-shadow:
+    0 0 1px currentColor,
+    0 0 6px rgba(255, 255, 255, 0.15);
+  /* Chalk grain: same speckle mask as the script text. */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0.8 0.8 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0.8 0.8 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 160px 160px;
+  mask-size: 160px 160px;
+}
+
+.chalk-table th,
+.chalk-table td {
+  border: 1px solid currentColor;
+  padding: 0.15em 0.4em;
+  text-align: left;
+  vertical-align: top;
+}
+
+.chalk-table thead tr {
+  color: var(--color-white);
+}
+
+.chalk-table .row-de {
+  color: var(--chalk-yellow);
+}
+
+.chalk-table .row-en {
+  color: var(--chalk-pink);
+}
+
+.chalk-table .row-con {
+  color: var(--chalk-blue);
+}
+
+.chalk-table .row-a {
+  color: var(--chalk-yellow);
+}
+
+.chalk-table .row-por {
+  color: var(--chalk-pink);
+}
+
+/* Sticker layer: static decoration, zero JS. Absolute % positions so
+   the layout scales fluidly; clipped to the wave by .board-art and
+   stacked below .hero-cat (z 2). White sticker border is baked into
+   the PNGs — no CSS border. Top-right stays clear for the table (#18). */
+.sticker {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.sticker-arrow-red {
+  top: 60%;
+  left: 76%;
+  width: 5.5%;
+  transform: rotate(8deg);
+}
+
+.sticker-girl-bed {
+  top: 52%;
+  left: 67%;
+  width: 9.5%;
+  transform: rotate(2deg);
+}
+
+.sticker-roses {
+  top: 3%;
+  left: 31.5%;
+  width: 9.5%;
+  transform: rotate(-6deg);
+}
+
+.sticker-arrow-beige {
+  top: 56%;
+  left: 82.5%;
+  width: 5.5%;
+  transform: rotate(10deg);
+}
+
+.sticker-house {
+  top: 44%;
+  left: 88%;
+  width: 10%;
+  max-width: 10%;
+  transform: rotate(-2deg);
+}
+
+.sticker-compass {
+  top: 21%;
+  left: 67%;
+  width: 4.5%;
+  transform: rotate(-4deg);
+}
+
+.sticker-train {
+  top: 71%;
+  left: 72%;
+  width: 20%;
+  transform: rotate(-2deg);
 }
 
 .hero-cat {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   left: 45.8%;
   top: 37.5%;
   height: 64.7%;
@@ -184,10 +403,59 @@ export default {
     font-size: 1.5rem;
   }
 
-  /* Shrink the nowrap pill so it stays inside the vw-capped column. */
-  .cta {
-    padding: 1rem 2rem;
-    font-size: 0.95rem;
+}
+
+/* Tablet 769-1100: keep art clear of the cat, inside the wave clip,
+   table readable. All % so 1024 tracks the 1440 layout. Cat shifts
+   left with the narrowing wave to stay on the wedge edge. */
+@media (max-width: 1100px) and (min-width: 769px) {
+  .hero-cat {
+    left: 43%;
+  }
+
+  .chalk-formula {
+    top: 18%;
+    left: 41%;
+  }
+
+  .chalk-hotel {
+    top: 30%;
+    left: 44.5%;
+  }
+
+  .chalk-madrid {
+    top: 44%;
+    left: 66%;
+  }
+
+  .chalk-table {
+    top: 1.5%;
+    left: 72.5%;
+    width: 24%;
+    max-width: 24%;
+  }
+
+  .sticker-compass {
+    top: 22%;
+    left: 66%;
+    width: 4%;
+  }
+
+  .sticker-girl-bed {
+    top: 53%;
+    left: 66.5%;
+  }
+
+  .sticker-train {
+    top: 72%;
+    left: 71.5%;
+    width: 18%;
+  }
+
+  .sticker-house {
+    top: 44%;
+    left: 87%;
+    width: 9.5%;
   }
 }
 
@@ -250,6 +518,11 @@ export default {
     height: 380px;
     margin: 0 auto;
     padding-bottom: 1rem;
+  }
+
+  /* Board art hidden on mobile: keep the clean empty board + card layout. */
+  .board-art {
+    display: none;
   }
 }
 </style>
