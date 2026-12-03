@@ -18,6 +18,12 @@
       <a href="#" class="cta">START LEARNING SPANISH</a>
     </div>
     <img class="hero-cat" src="../assets/cat.png" alt="Black cat sitting" />
+    <div class="board-art" aria-hidden="true">
+      <span class="chalk chalk-date">10.01.2027</span>
+      <span class="chalk chalk-formula">a + el = al, a + la = a la</span>
+      <span class="chalk chalk-hotel">Llegamos al hotel</span>
+      <span class="chalk chalk-madrid">Voy a Madrid</span>
+    </div>
   </section>
 </template>
 
@@ -109,7 +115,7 @@ export default {
 
 .hero-copy {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   /* Width tracks the %-scaled wave (same relative hug at every width,
      capped at the 1440px values); the top offset is fixed so the copy
      sits at the same height in the wedge, with an svh cap so squat
@@ -161,9 +167,67 @@ export default {
   filter: brightness(0.94);
 }
 
+/* Chalk script text layer: static decoration, zero JS. Absolute %
+   positions fluid across 1024-1440+, clipped to the same wave as the
+   board so nothing spills onto the white copy side. Sits above the
+   board ::after (z 0), below .hero-cat (z 2). */
+.board-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  clip-path: url(#hero-chalkboard-clip);
+}
+
+.chalk {
+  position: absolute;
+  margin: 0;
+  font-family: var(--font-chalk);
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  opacity: 0.92;
+  text-shadow:
+    0 0 1px currentColor,
+    0 0 8px rgba(255, 255, 255, 0.22);
+}
+
+.chalk-date {
+  top: 5%;
+  left: 54%;
+  transform: rotate(-6deg);
+  color: var(--chalk-yellow);
+  font-size: clamp(1.4rem, 1.2rem + 1.2vw, 2.3rem);
+}
+
+.chalk-formula {
+  top: 15%;
+  left: 46%;
+  transform: rotate(-4deg);
+  color: var(--chalk-pink);
+  font-size: clamp(1.25rem, 1.05rem + 1.1vw, 2rem);
+}
+
+.chalk-hotel {
+  top: 26%;
+  left: 56%;
+  transform: rotate(-7deg);
+  color: var(--chalk-blue);
+  font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.6rem);
+}
+
+.chalk-madrid {
+  top: 38%;
+  left: 70%;
+  transform: rotate(-5deg);
+  color: var(--chalk-yellow);
+  font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.6rem);
+}
+
 .hero-cat {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   left: 45.8%;
   top: 37.5%;
   height: 64.7%;
@@ -250,6 +314,11 @@ export default {
     height: 380px;
     margin: 0 auto;
     padding-bottom: 1rem;
+  }
+
+  /* Board art hidden on mobile: keep the clean empty board + card layout. */
+  .board-art {
+    display: none;
   }
 }
 </style>

@@ -7,7 +7,11 @@
   --color-wave-low: #3a435e;
   --color-chalkboard: #08354b;
   --color-white: #ffffff;
+  --chalk-yellow: #f6dc7d;
+  --chalk-pink: #f2a9c4;
+  --chalk-blue: #a9d3ea;
   --font-sans: 'Nunito', 'Avenir', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-chalk: 'Nunito', 'Avenir', 'Helvetica Neue', Arial, system-ui, sans-serif;
 }
 
 body {
