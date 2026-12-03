@@ -11,7 +11,7 @@
   --chalk-pink: #f2a9c4;
   --chalk-blue: #a9d3ea;
   --font-sans: 'Nunito', 'Avenir', 'Helvetica Neue', Arial, system-ui, sans-serif;
-  --font-chalk: 'Caveat', 'Segoe Script', 'Comic Sans MS', cursive;
+  --font-chalk: 'Nunito', 'Avenir', 'Helvetica Neue', Arial, system-ui, sans-serif;
 }
 
 body {

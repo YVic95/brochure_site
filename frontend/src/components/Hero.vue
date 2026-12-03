@@ -7,11 +7,6 @@
             d="M .11 0 H 1 V 1 L .908 .97 L .828 .936 L .757 .897 L .695 .855 L .642 .81 L .596 .762 L .557 .712 L .523 .661 L .494 .608 L .468 .555 L .446 .501 L .425 .448 L .405 .395 L .386 .343 L .366 .294 L .344 .246 L .319 .201 L .291 .159 C .27 .13 .15 .01 .11 0 Z"
           />
         </clipPath>
-        <!-- Chalk wobble: low-frequency edge distortion for hand-drawn strokes. -->
-        <filter id="chalk-wobble" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" />
-        </filter>
       </defs>
     </svg>
     <div class="hero-copy">
@@ -226,16 +221,14 @@ export default {
   position: absolute;
   margin: 0;
   font-family: var(--font-chalk);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
   white-space: nowrap;
   opacity: 0.92;
-  /* Chalk dust: tight stroke + faint smudge instead of neon glow. */
   text-shadow:
     0 0 1px currentColor,
-    1px 1px 0 rgba(255, 255, 255, 0.08);
-  /* Hand-drawn edges (SVG wobble) + grain speckle mask, like the mock. */
-  filter: url(#chalk-wobble);
+    0 0 8px rgba(255, 255, 255, 0.22);
+  /* Chalk grain: speckle mask for a dusty fill. */
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0.8 0.8 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0.8 0.8 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   -webkit-mask-size: 160px 160px;
@@ -294,14 +287,10 @@ export default {
   font-size: clamp(0.6rem, 0.45rem + 0.55vw, 0.95rem);
   line-height: 1.25;
   opacity: 0.92;
-  /* Sketchy double outer frame like the mock; inner grid stays single. */
-  outline: 1px solid currentColor;
-  outline-offset: 3px;
   text-shadow:
     0 0 1px currentColor,
-    1px 1px 0 rgba(255, 255, 255, 0.08);
-  /* Same chalk grain + wobble as the script text. */
-  filter: url(#chalk-wobble);
+    0 0 8px rgba(255, 255, 255, 0.22);
+  /* Chalk grain: same speckle mask as the script text. */
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0.8 0.8 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0.8 0.8 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   -webkit-mask-size: 160px 160px;
