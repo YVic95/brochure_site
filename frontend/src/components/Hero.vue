@@ -23,6 +23,13 @@
       <span class="chalk chalk-formula">a + el = al, a + la = a la</span>
       <span class="chalk chalk-hotel">Llegamos al hotel</span>
       <span class="chalk chalk-madrid">Voy a Madrid</span>
+      <img class="sticker sticker-arrow-red" src="../assets/stickers/arrow-red.png" alt="" />
+      <img class="sticker sticker-girl" src="../assets/stickers/girl-bed.png" alt="" />
+      <img class="sticker sticker-roses" src="../assets/stickers/roses.png" alt="" />
+      <img class="sticker sticker-arrow-beige" src="../assets/stickers/arrow-beige.png" alt="" />
+      <img class="sticker sticker-house" src="../assets/stickers/house.png" alt="" />
+      <img class="sticker sticker-compass" src="../assets/stickers/compass.png" alt="" />
+      <img class="sticker sticker-train" src="../assets/stickers/train.png" alt="" />
     </div>
   </section>
 </template>
@@ -223,6 +230,65 @@ export default {
   transform: rotate(-5deg);
   color: var(--chalk-yellow);
   font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.6rem);
+}
+
+/* Sticker layer: static decoration, zero JS. Absolute % positions so
+   the layout scales fluidly; clipped to the wave by .board-art and
+   stacked below .hero-cat (z 2). White sticker border is baked into
+   the PNGs — no CSS border. Top-right stays clear for the table (#18). */
+.sticker {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.sticker-arrow-red {
+  top: 9%;
+  left: 42.5%;
+  width: 7%;
+  transform: rotate(-8deg);
+}
+
+.sticker-girl {
+  top: 43%;
+  left: 39.5%;
+  width: 11%;
+  transform: rotate(3deg);
+}
+
+.sticker-roses {
+  top: 27%;
+  left: 44%;
+  width: 8%;
+  transform: rotate(-4deg);
+}
+
+.sticker-arrow-beige {
+  top: 73%;
+  left: 62.5%;
+  width: 4.5%;
+  transform: rotate(10deg);
+}
+
+.sticker-house {
+  top: 58%;
+  left: 79%;
+  width: 12%;
+  transform: rotate(-3deg);
+}
+
+.sticker-compass {
+  top: 42%;
+  left: 87%;
+  width: 9%;
+  transform: rotate(6deg);
+}
+
+.sticker-train {
+  top: 76%;
+  left: 66%;
+  width: 28%;
+  transform: rotate(-2deg);
 }
 
 .hero-cat {
