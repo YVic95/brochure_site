@@ -73,8 +73,10 @@ export default {
 .hero {
   position: relative;
   overflow: hidden;
+  overflow-x: clip;
   flex: 1;
   min-height: 0;
+  max-width: 100%;
   background: var(--color-white);
 }
 
@@ -206,10 +208,11 @@ export default {
   font-weight: 600;
   line-height: 1.1;
   white-space: nowrap;
-  opacity: 0.92;
+  max-width: 60%;
+  opacity: 0.9;
   text-shadow:
     0 0 1px currentColor,
-    0 0 8px rgba(255, 255, 255, 0.22);
+    0 0 6px rgba(255, 255, 255, 0.15);
   /* Chalk grain: speckle mask for a dusty fill. */
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0.8 0.8 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0.8 0.8 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -223,6 +226,7 @@ export default {
   transform: rotate(-6deg);
   color: var(--chalk-yellow);
   font-size: clamp(1.4rem, 1.2rem + 1.2vw, 2.3rem);
+  font-size: clamp(1.4rem, 1.2rem + 1.2cqw, 2.3rem);
 }
 
 .chalk-formula {
@@ -231,6 +235,7 @@ export default {
   transform: rotate(-4deg);
   color: var(--chalk-pink);
   font-size: clamp(1.25rem, 1.05rem + 1.1vw, 2rem);
+  font-size: clamp(1.25rem, 1.05rem + 1.1cqw, 2rem);
 }
 
 .chalk-hotel {
@@ -239,6 +244,7 @@ export default {
   transform: rotate(-7deg);
   color: var(--chalk-blue);
   font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.6rem);
+  font-size: clamp(1.5rem, 1.25rem + 1.4cqw, 2.6rem);
 }
 
 .chalk-madrid {
@@ -247,11 +253,12 @@ export default {
   transform: rotate(-5deg);
   color: var(--chalk-yellow);
   font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.6rem);
+  font-size: clamp(1.5rem, 1.25rem + 1.4cqw, 2.6rem);
 }
 
 /* Preposition table: real table element, top-right of the board. Thin
    chalk grid (1px solid currentColor), hand-drawn feel via slight
-   rotate + chalk glow + 0.92 opacity. Outer frame is white; each body
+   rotate + chalk glow + 0.9 opacity. Outer frame is white; each body
    row tints text (and its cell borders via currentColor) cycling the
    chalk palette per mock. Fluid % + clamp() type, wraps inside its
    width so nothing spills past the wave clip. Hidden on mobile with
@@ -261,17 +268,20 @@ export default {
   top: 1.5%;
   left: 73.5%;
   width: 23%;
+  max-width: 24%;
   border-collapse: collapse;
   transform: rotate(-1.5deg);
   color: var(--color-white);
   font-family: var(--font-chalk);
   font-weight: 600;
   font-size: clamp(0.6rem, 0.45rem + 0.55vw, 0.95rem);
+  font-size: clamp(0.6rem, 0.45rem + 0.55cqw, 0.95rem);
   line-height: 1.25;
-  opacity: 0.92;
+  overflow-wrap: break-word;
+  opacity: 0.9;
   text-shadow:
     0 0 1px currentColor,
-    0 0 8px rgba(255, 255, 255, 0.22);
+    0 0 6px rgba(255, 255, 255, 0.15);
   /* Chalk grain: same speckle mask as the script text. */
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0.8 0.8 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0.8 0.8 0 -0.55'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -351,8 +361,9 @@ export default {
 
 .sticker-house {
   top: 44%;
-  left: 89%;
-  width: 10.5%;
+  left: 88%;
+  width: 10%;
+  max-width: 10%;
   transform: rotate(-2deg);
 }
 
@@ -393,6 +404,55 @@ export default {
     font-size: 1.5rem;
   }
 
+}
+
+/* Tablet 769-1100: keep art clear of the cat, inside the wave clip,
+   table readable. All % so 1024 tracks the 1440 layout. */
+@media (max-width: 1100px) and (min-width: 769px) {
+  .chalk-formula {
+    top: 18%;
+    left: 41%;
+  }
+
+  .chalk-hotel {
+    top: 30%;
+    left: 44.5%;
+  }
+
+  .chalk-madrid {
+    top: 44%;
+    left: 66%;
+  }
+
+  .chalk-table {
+    top: 1.5%;
+    left: 72.5%;
+    width: 24%;
+    max-width: 24%;
+  }
+
+  .sticker-compass {
+    top: 22%;
+    left: 66%;
+    width: 4%;
+  }
+
+  .sticker-girl-bed {
+    top: 53%;
+    left: 66.5%;
+  }
+
+  .sticker-train {
+    top: 72%;
+    left: 71.5%;
+    width: 18%;
+  }
+
+  .sticker-house {
+    top: 44%;
+    left: 87%;
+    width: 9.5%;
+  }
 }
 
 @media (max-width: 768px) {
