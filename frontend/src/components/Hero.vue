@@ -24,7 +24,7 @@
       <span class="chalk chalk-hotel">Llegamos al hotel</span>
       <span class="chalk chalk-madrid">Voy a Madrid</span>
       <img class="sticker sticker-arrow-red" src="../assets/stickers/arrow-red.png" alt="" />
-      <img class="sticker sticker-girl" src="../assets/stickers/girl-bed.png" alt="" />
+      <img class="sticker sticker-girl-bed" src="../assets/stickers/girl-bed.png" alt="" />
       <img class="sticker sticker-roses" src="../assets/stickers/roses.png" alt="" />
       <img class="sticker sticker-arrow-beige" src="../assets/stickers/arrow-beige.png" alt="" />
       <img class="sticker sticker-house" src="../assets/stickers/house.png" alt="" />
@@ -249,7 +249,7 @@ export default {
   transform: rotate(-8deg);
 }
 
-.sticker-girl {
+.sticker-girl-bed {
   top: 43%;
   left: 39.5%;
   width: 11%;
