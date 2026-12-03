@@ -15,7 +15,6 @@
       <p class="subtitle">
         teacher that will teach you Spanish in the way you have never imagined!
       </p>
-      <a href="#" class="cta">START LEARNING SPANISH</a>
     </div>
     <img class="hero-cat" src="../assets/cat.png" alt="Black cat sitting" />
     <div class="board-art" aria-hidden="true">
@@ -185,23 +184,6 @@ export default {
   font-weight: 500;
   line-height: 1.35;
   color: var(--color-ink);
-}
-
-.cta {
-  display: inline-block;
-  padding: 1.1rem 2.6rem;
-  border-radius: 999px;
-  background: var(--color-chalkboard);
-  color: var(--color-white);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.cta:hover {
-  filter: brightness(0.94);
 }
 
 /* Chalk script text layer: static decoration, zero JS. Absolute %
@@ -411,11 +393,6 @@ export default {
     font-size: 1.5rem;
   }
 
-  /* Shrink the nowrap pill so it stays inside the vw-capped column. */
-  .cta {
-    padding: 1rem 2rem;
-    font-size: 0.95rem;
-  }
 }
 
 @media (max-width: 768px) {
