@@ -11,7 +11,7 @@
     </svg>
     <div class="hero-copy">
       <p class="greeting">Meet</p>
-      <h1 class="title">Do&ntilde;a Gata,</h1>
+      <h1 class="title">Do&ntilde;a Gata</h1>
       <p class="subtitle">
         teacher that will teach you Spanish in the way you have never imagined!
       </p>
