@@ -30,6 +30,36 @@
       <img class="sticker sticker-house" src="../assets/stickers/house.png" alt="" />
       <img class="sticker sticker-compass" src="../assets/stickers/compass.png" alt="" />
       <img class="sticker sticker-train" src="../assets/stickers/train.png" alt="" />
+      <table class="chalk-table">
+        <thead>
+          <tr>
+            <th scope="col">Preposition</th>
+            <th scope="col">Combinations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-de">
+            <td>de</td>
+            <td>acordarse de, olvidarse de, depender de, tratar de, dejar de, acabar de</td>
+          </tr>
+          <tr class="row-en">
+            <td>en</td>
+            <td>pensar en, confiar en, insistir en</td>
+          </tr>
+          <tr class="row-con">
+            <td>con</td>
+            <td>sonar con, contar con, encontrarse con</td>
+          </tr>
+          <tr class="row-a">
+            <td>a</td>
+            <td>empezar a, aprender a, ayudar a, acostumbrarse a, jugar a</td>
+          </tr>
+          <tr class="row-por">
+            <td>por</td>
+            <td>preocuparse por, interesarse por</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 </template>
@@ -230,6 +260,63 @@ export default {
   transform: rotate(-5deg);
   color: var(--chalk-yellow);
   font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.6rem);
+}
+
+/* Preposition table: real table element, top-right of the board. Thin
+   chalk grid (1px solid currentColor), hand-drawn feel via slight
+   rotate + chalk glow + 0.92 opacity. Outer frame is white; each body
+   row tints text (and its cell borders via currentColor) cycling the
+   chalk palette per mock. Fluid % + clamp() type, wraps inside its
+   width so nothing spills past the wave clip. Hidden on mobile with
+   the rest of .board-art. */
+.chalk-table {
+  position: absolute;
+  top: 5.5%;
+  left: 73.5%;
+  width: 23%;
+  border-collapse: collapse;
+  transform: rotate(-1.5deg);
+  color: var(--color-white);
+  font-family: var(--font-chalk);
+  font-weight: 600;
+  font-size: clamp(0.6rem, 0.45rem + 0.55vw, 0.95rem);
+  line-height: 1.25;
+  opacity: 0.92;
+  text-shadow:
+    0 0 1px currentColor,
+    0 0 8px rgba(255, 255, 255, 0.22);
+}
+
+.chalk-table th,
+.chalk-table td {
+  border: 1px solid currentColor;
+  padding: 0.15em 0.4em;
+  text-align: left;
+  vertical-align: top;
+}
+
+.chalk-table thead tr {
+  color: var(--color-white);
+}
+
+.chalk-table .row-de {
+  color: var(--chalk-yellow);
+}
+
+.chalk-table .row-en {
+  color: var(--chalk-pink);
+}
+
+.chalk-table .row-con {
+  color: var(--chalk-blue);
+}
+
+.chalk-table .row-a {
+  color: var(--chalk-yellow);
+}
+
+.chalk-table .row-por {
+  color: var(--chalk-pink);
 }
 
 /* Sticker layer: static decoration, zero JS. Absolute % positions so
