@@ -256,7 +256,7 @@ export default {
 
 .chalk-madrid {
   top: 44%;
-  left: 66%;
+  left: 64%;
   transform: rotate(-5deg);
   color: var(--chalk-yellow);
   font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.6rem);
@@ -271,7 +271,7 @@ export default {
    the rest of .board-art. */
 .chalk-table {
   position: absolute;
-  top: 5.5%;
+  top: 1.5%;
   left: 73.5%;
   width: 23%;
   border-collapse: collapse;
@@ -344,7 +344,7 @@ export default {
 }
 
 .sticker-roses {
-  top: 5%;
+  top: 3%;
   left: 31.5%;
   width: 9.5%;
   transform: rotate(-6deg);
