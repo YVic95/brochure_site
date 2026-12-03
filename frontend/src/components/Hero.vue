@@ -208,7 +208,6 @@ export default {
   font-weight: 600;
   line-height: 1.1;
   white-space: nowrap;
-  max-width: 60%;
   opacity: 0.9;
   text-shadow:
     0 0 1px currentColor,
