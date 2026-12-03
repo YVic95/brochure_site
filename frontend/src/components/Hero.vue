@@ -48,7 +48,7 @@
           </tr>
           <tr class="row-con">
             <td>con</td>
-            <td>sonar con, contar con, encontrarse con</td>
+            <td>so&ntilde;ar con, contar con, encontrarse con</td>
           </tr>
           <tr class="row-a">
             <td>a</td>
@@ -237,7 +237,7 @@ export default {
 
 .chalk-date {
   top: 8%;
-  left: 50%;
+  left: 56%;
   transform: rotate(-6deg);
   color: var(--chalk-yellow);
   font-size: clamp(1.4rem, 1.2rem + 1.2vw, 2.3rem);
@@ -376,9 +376,9 @@ export default {
 
 .sticker-compass {
   top: 21%;
-  left: 65%;
+  left: 67%;
   width: 4.5%;
-  transform: rotate(6deg);
+  transform: rotate(-4deg);
 }
 
 .sticker-train {
