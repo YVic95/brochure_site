@@ -9,7 +9,7 @@
         </clipPath>
       </defs>
     </svg>
-    <div class="hero-copy">
+    <div class="hero-card">
       <p class="greeting">Meet</p>
       <h1 class="title">Do&ntilde;a Gata</h1>
       <p class="subtitle">
@@ -151,13 +151,9 @@ export default {
   clip-path: url(#hero-chalkboard-clip);
 }
 
-.hero-copy {
+.hero-card{
   position: relative;
   z-index: 3;
-  /* Width tracks the %-scaled wave (same relative hug at every width,
-     capped at the 1440px values); the top offset is fixed so the copy
-     sits at the same height in the wedge, with an svh cap so squat
-     viewports push it down into the wider part of the wedge. */
   max-width: 30rem;
   max-width: min(30rem, 33vw);
   padding: 20.5% 0 0 7.3%;
@@ -489,7 +485,7 @@ export default {
     clip-path: none;
   }
 
-  .hero-copy {
+  .hero-card {
     max-width: none;
     margin: -3rem 1rem 0;
     padding: 2.5rem 1.5rem;

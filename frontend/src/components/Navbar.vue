@@ -5,7 +5,6 @@
       <a href="#">ABOUT US</a>
       <a href="#">SERVICES</a>
       <a href="#">CLIENTS</a>
-      <a href="#">IMPACT PROJECTS</a>
     </nav>
     <a href="#" class="contact">Waiting List</a>
   </header>
