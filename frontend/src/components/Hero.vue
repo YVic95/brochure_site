@@ -477,11 +477,8 @@ export default {
     position: relative;
     z-index: 3;
     max-width: none;
-    margin: 7.5rem 1rem 2rem;
+    margin: 3.5rem 1rem 2rem;
     padding: 2.5rem 1.5rem;
-    background: var(--color-white);
-    border-radius: 1.25rem;
-    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.35);
   }
 
   .greeting {
