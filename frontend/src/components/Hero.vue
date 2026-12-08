@@ -461,33 +461,37 @@ export default {
     min-height: 0;
     display: flex;
     flex-direction: column;
-    /* Reveal the flat chalk band above the card: content starts at the
-       band's bottom edge, card pulled 3rem up over it (stacked overlap).
-       Without this the card sits at y=0 and hides the band entirely.
+    /* Tall decorated chalk band above the card (see #21 mock, mobile.png
+       752x1338 @2x -> CSS px: header ~220, board ~330, divider ~35, cat
+       ~270 tall x ~200 wide, ~70px of cat into white). --band scales
+       with viewport so header + band + cat fit the first screen:
+       SE 667px -> ~334px band, iPhone14 844px -> ~422px.
        --band is the single source for the flat-band geometry below. */
-    --band: 326px;
-    padding-top: 326px;
+    --band: 380px;
+    --band: clamp(320px, 50svh, 460px);
+    padding-top: 380px;
     padding-top: var(--band);
   }
 
-  /* Mobile: no diagonal — flat chalk band with purple border underneath. */
   .hero::before {
     inset: 0 0 auto 0;
-    height: 360px;
+    height: 414px;
     height: calc(var(--band) + 34px);
     clip-path: none;
   }
 
   .hero::after {
     inset: 0 0 auto 0;
-    height: 326px;
+    height: 380px;
     height: var(--band);
     clip-path: none;
   }
 
   .hero-card {
+    position: relative;
+    z-index: 3;
     max-width: none;
-    margin: -3rem 1rem 0;
+    margin: 7.5rem 1rem 2rem;
     padding: 2.5rem 1.5rem;
     background: var(--color-white);
     border-radius: 1.25rem;
@@ -507,13 +511,21 @@ export default {
   }
 
   .hero-cat {
-    position: relative;
-    left: auto;
-    top: auto;
+    position: absolute;
+    z-index: 2;
+    --cat-h: min(calc(var(--band) * 0.82), 300px);
+    left: -33px;
+    left: calc(var(--cat-h) * -0.167 + 20px);
+    top: 204px;
+    top: calc(var(--band) + 94px - var(--cat-h));
     display: block;
-    height: 380px;
-    margin: 0 auto;
-    padding-bottom: 1rem;
+    height: 270px;
+    height: var(--cat-h);
+    width: auto;
+    max-width: 70vw;
+    margin: 0;
+    padding: 0;
+    object-fit: contain;
   }
 
   /* Board art hidden on mobile: keep the clean empty board + card layout. */
