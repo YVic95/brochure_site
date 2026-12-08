@@ -596,9 +596,10 @@ export default {
   }
 
   .sticker-train {
-    top: 70%;
-    left: 37%;
-    width: 53%;
+    top: 71%;
+    left: 43%;
+    width: 38%;
+    transform: scaleX(-1) rotate(-12deg);
   }
 }
 </style>
