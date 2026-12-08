@@ -184,10 +184,6 @@ export default {
   color: var(--color-ink);
 }
 
-/* Chalk script text layer: static decoration, zero JS. Absolute %
-   positions fluid across 1024-1440+, clipped to the same wave as the
-   board so nothing spills onto the white copy side. Sits above the
-   board ::after (z 0), below .hero-cat (z 2). */
 .board-art {
   position: absolute;
   inset: 0;
@@ -316,10 +312,6 @@ export default {
   color: var(--chalk-pink);
 }
 
-/* Sticker layer: static decoration, zero JS. Absolute % positions so
-   the layout scales fluidly; clipped to the wave by .board-art and
-   stacked below .hero-cat (z 2). White sticker border is baked into
-   the PNGs — no CSS border. Top-right stays clear for the table (#18). */
 .sticker {
   position: absolute;
   height: auto;
@@ -462,8 +454,8 @@ export default {
     display: flex;
     flex-direction: column;
     /* Tall decorated chalk band above the card (see #21 mock, mobile.png
-       752x1338 @2x -> CSS px: header ~220, board ~330, divider ~35, cat
-       ~270 tall x ~200 wide, ~70px of cat into white). --band scales
+       752x1338 @2x -> CSS px: header ~220, board ~326, divider ~34, cat
+       ~210 tall, paws ~88px into white (~54px past divider). --band scales
        with viewport so header + band + cat fit the first screen:
        SE 667px -> ~334px band, iPhone14 844px -> ~422px.
        --band is the single source for the flat-band geometry below. */
@@ -513,13 +505,12 @@ export default {
   .hero-cat {
     position: absolute;
     z-index: 2;
-    --cat-h: min(calc(var(--band) * 0.82), 300px);
-    left: -33px;
-    left: calc(var(--cat-h) * -0.167 + 20px);
-    top: 204px;
-    top: calc(var(--band) + 94px - var(--cat-h));
+    --cat-h: min(calc(var(--band) * 0.64), 300px);
+    left: 0%;
+    top: 225px;
+    top: calc(var(--band) + 88px - var(--cat-h));
     display: block;
-    height: 270px;
+    height: 243px;
     height: var(--cat-h);
     width: auto;
     max-width: 70vw;
@@ -577,16 +568,17 @@ export default {
   }
 
   .sticker-roses {
-    top: 4%;
-    left: 7%;
+    top: 2%;
+    left: 3%;
     width: 24%;
   }
 
   .sticker-house {
-    top: 33%;
-    left: 71%;
+    top: 29%;
+    left: 66%;
     width: 24%;
     max-width: 24%;
+    transform: rotate(-8deg);
   }
 
   .sticker-compass {
@@ -596,10 +588,10 @@ export default {
   }
 
   .sticker-train {
-    top: 71%;
+    top: 65%;
     left: 43%;
     width: 38%;
-    transform: scaleX(-1) rotate(-12deg);
+    transform: scaleX(-1) rotate(-19deg);
   }
 }
 </style>
