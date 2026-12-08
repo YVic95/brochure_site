@@ -453,14 +453,8 @@ export default {
     min-height: 0;
     display: flex;
     flex-direction: column;
-    /* Tall decorated chalk band above the card (see #21 mock, mobile.png
-       752x1338 @2x -> CSS px: header ~220, board ~326, divider ~34, cat
-       ~210 tall, paws ~88px into white (~54px past divider). --band scales
-       with viewport so header + band + cat fit the first screen:
-       SE 667px -> ~334px band, iPhone14 844px -> ~422px.
-       --band is the single source for the flat-band geometry below. */
     --band: 380px;
-    --band: clamp(320px, 50svh, 460px);
+    --band: clamp(320px, 45svh, 460px);
     padding-top: 380px;
     padding-top: var(--band);
   }
@@ -505,12 +499,12 @@ export default {
   .hero-cat {
     position: absolute;
     z-index: 2;
-    --cat-h: min(calc(var(--band) * 0.64), 300px);
-    left: 0%;
-    top: 225px;
+    --cat-h: min(calc(var(--band) * 0.75), 320px);
+    left: -2%;
+    top: 183px;
     top: calc(var(--band) + 88px - var(--cat-h));
     display: block;
-    height: 243px;
+    height: 285px;
     height: var(--cat-h);
     width: auto;
     max-width: 70vw;
@@ -549,20 +543,18 @@ export default {
   .chalk-formula {
     top: 26%;
     left: 8%;
-    font-size: clamp(0.95rem, 0.55rem + 3.4vw, 1.25rem);
+    font-size: clamp(0.95rem, 0.55rem + 3.4vw, 2.5rem);
   }
 
   .chalk-hotel {
     top: 37%;
     left: 12%;
-    font-size: clamp(1.1rem, 0.7rem + 3.4vw, 1.45rem);
+    font-size: clamp(1.1rem, 0.7rem + 3.4vw, 2.5rem);
   }
 
-  /* Mock shows Madrid descending left-to-right (~+20°), opposite the
-     desktop -5°; matched to the mock here (see #23 note). */
   .chalk-madrid {
-    top: 53%;
-    left: 41%;
+    top: 60%;
+    left: 44%;
     transform: rotate(18deg);
     font-size: clamp(1.7rem, 1rem + 5vw, 2.3rem);
   }
@@ -582,14 +574,14 @@ export default {
   }
 
   .sticker-compass {
-    top: 56%;
-    left: 28%;
+    top: 48%;
+    left: 30%;
     width: 12%;
   }
 
   .sticker-train {
-    top: 65%;
-    left: 43%;
+    top: 72%;
+    left: 47%;
     width: 38%;
     transform: scaleX(-1) rotate(-19deg);
   }
