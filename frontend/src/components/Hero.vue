@@ -528,9 +528,77 @@ export default {
     object-fit: contain;
   }
 
-  /* Board art hidden on mobile: keep the clean empty board + card layout. */
   .board-art {
+    display: block;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    height: 380px;
+    height: var(--band);
+    overflow: hidden;
+    pointer-events: none;
+    clip-path: none;
+  }
+
+  .chalk-table,
+  .sticker-girl-bed,
+  .sticker-arrow-red,
+  .sticker-arrow-beige {
     display: none;
+  }
+
+  .chalk-date {
+    top: 4%;
+    left: auto;
+    right: 3%;
+    font-size: clamp(1.35rem, 0.9rem + 4vw, 1.75rem);
+  }
+
+  .chalk-formula {
+    top: 26%;
+    left: 8%;
+    font-size: clamp(0.95rem, 0.55rem + 3.4vw, 1.25rem);
+  }
+
+  .chalk-hotel {
+    top: 37%;
+    left: 12%;
+    font-size: clamp(1.1rem, 0.7rem + 3.4vw, 1.45rem);
+  }
+
+  /* Mock shows Madrid descending left-to-right (~+20°), opposite the
+     desktop -5°; matched to the mock here (see #23 note). */
+  .chalk-madrid {
+    top: 53%;
+    left: 41%;
+    transform: rotate(18deg);
+    font-size: clamp(1.7rem, 1rem + 5vw, 2.3rem);
+  }
+
+  .sticker-roses {
+    top: 4%;
+    left: 7%;
+    width: 24%;
+  }
+
+  .sticker-house {
+    top: 33%;
+    left: 71%;
+    width: 24%;
+    max-width: 24%;
+  }
+
+  .sticker-compass {
+    top: 56%;
+    left: 28%;
+    width: 12%;
+  }
+
+  .sticker-train {
+    top: 70%;
+    left: 37%;
+    width: 53%;
   }
 }
 </style>
