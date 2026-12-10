@@ -10,10 +10,10 @@
       </defs>
     </svg>
     <div class="hero-card">
-      <p class="greeting">Meet</p>
+      <p class="greeting">Say ¡Hola! to</p>
       <h1 class="title">Do&ntilde;a Gata</h1>
       <p class="subtitle">
-        teacher that will teach you Spanish in the way you have never imagined!
+        and learn Spanish like never before!
       </p>
     </div>
     <img class="hero-cat" src="../assets/cat.png" alt="Black cat sitting" />
@@ -169,8 +169,8 @@ export default {
 }
 
 .title {
-  margin: 0 0 1.25rem;
-  font-size: 5.5rem;
+  margin: 0 0 0 0rem;
+  font-size: 4.5rem;
   font-weight: 800;
   line-height: 1.02;
   color: var(--color-ink);
