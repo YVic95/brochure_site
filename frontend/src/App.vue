@@ -1,8 +1,11 @@
 <template>
   <div class="page">
-    <Navbar />
     <main>
-      <Hero />
+      <div class="first-screen">
+        <Navbar />
+        <Hero />
+      </div>
+      <PhoneTabs />
     </main>
   </div>
 </template>
@@ -10,12 +13,14 @@
 <script>
 import Navbar from './components/Navbar.vue'
 import Hero from './components/Hero.vue'
+import PhoneTabs from './components/PhoneTabs.vue'
 
 export default {
   name: 'App',
   components: {
     Navbar,
-    Hero
+    Hero,
+    PhoneTabs
   }
 }
 </script>
@@ -36,5 +41,14 @@ main {
   flex-direction: column;
   flex: 1;
   min-height: 0;
+}
+
+/* First screen: header + hero fill exactly one viewport height. */
+.first-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
 }
 </style>
