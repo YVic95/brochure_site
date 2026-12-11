@@ -201,6 +201,7 @@ export default {
     box-sizing: border-box;
     overflow: hidden;
     overflow-x: clip;
+    scroll-snap-align: start;
     background: var(--color-white);
     font-family: var(--font-sans);
     color: var(--color-ink);

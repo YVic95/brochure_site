@@ -50,5 +50,12 @@ main {
   min-height: 100vh;
   min-height: 100svh;
   box-sizing: border-box;
+  scroll-snap-align: start;
+}
+</style>
+
+<style>
+html {
+  scroll-snap-type: y mandatory;
 }
 </style>
