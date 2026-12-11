@@ -1,3 +1,9 @@
+## Working agreements
+
+### Commits
+
+Never commit or push without explicit user approval. Leave changes in the working tree for review unless the user has asked to commit them.
+
 ## Agent skills
 
 ### Issue tracker
