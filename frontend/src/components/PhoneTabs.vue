@@ -1,5 +1,8 @@
 <template>
-  <section class="phone-tabs" aria-label="Ambient games">
+  <section
+    class="phone-tabs"
+    aria-label="Ambient games"
+  >
     <svg class="wave-defs" aria-hidden="true" focusable="false">
       <defs>
         <clipPath id="phonetabs-cover-clip" clipPathUnits="objectBoundingBox">
@@ -21,21 +24,28 @@
             look forward to.</span
           >
         </h2>
-        <div class="tabs">
-          <button class="tab tab--active" type="button">
-            <span class="tab__title">Build words</span>
-          </button>
-          <button class="tab" type="button">
-            <span class="tab__title">Conjugate verbs</span>
-          </button>
+        <div
+          class="tabs"
+          role="tablist"
+          aria-label="Ambient games"
+          @mouseenter="onMouseEnter"
+          @mouseleave="onMouseLeave"
+        >
           <button
-            class="tab"
-            type="button"
+            v-for="(tab, i) in tabs"
+            :key="tab.id"
+            ref="tabButtons"
             role="tab"
-            aria-selected="false"
-            tabindex="-1"
+            :id="`phonetabs-tab-${i}`"
+            :aria-selected="i === activeIndex ? 'true' : 'false'"
+            :aria-controls="'phonetabs-panel'"
+            :tabindex="i === activeIndex ? 0 : -1"
+            :class="['tab', { 'tab--active': i === activeIndex }]"
+            type="button"
+            @click="selectTab(i)"
+            @keydown="onTabKeydown($event, i)"
           >
-            <span class="tab__title">Match vocabulary</span>
+            <span class="tab__title">{{ tab.title }}</span>
           </button>
         </div>
         <div class="more-card">
@@ -46,41 +56,132 @@
         </div>
       </div>
       <div class="phone-tabs__visual">
-        <!-- NOTE: asset names came out swapped vs spec #26 mapping
-             (pond=Build words): the Build-words letters art lives in
-             phone_mockup_sea.webp. Default shows the mock's T1 art;
-             #29 (rotation) will map the remaining two files. -->
-        <img
-          class="phone"
-          src="../assets/phonescreen/phone_mockup_sea.webp"
-          alt="Phone showing the Build words pond game"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <img
-          class="preload"
-          src="../assets/phonescreen/phone_mockup_garden.webp"
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          fetchpriority="low"
-        />
-        <img
-          class="preload"
-          src="../assets/phonescreen/phone_mockup_pond.webp"
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          fetchpriority="low"
-        />
+        <div
+          id="phonetabs-panel"
+          role="tabpanel"
+          :aria-labelledby="`phonetabs-tab-${activeIndex}`"
+          class="phone-stack"
+        >
+          <img
+            v-for="(tab, i) in tabs"
+            :key="tab.id"
+            :src="tab.src"
+            :alt="i === activeIndex ? tab.alt : ''"
+            :aria-hidden="i === activeIndex ? 'false' : 'true'"
+            :class="['phone', { 'is-active': i === activeIndex }]"
+            loading="eager"
+            :fetchpriority="i === 0 ? 'high' : 'low'"
+            draggable="false"
+          />
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <script>
+import buildSrc from '../assets/phonescreen/phone_mockup_sea.webp'
+import gardenSrc from '../assets/phonescreen/phone_mockup_garden.webp'
+import matchSrc from '../assets/phonescreen/phone_mockup_pond.webp'
+
+const ROTATE_MS = 3000
+
 export default {
-  name: 'PhoneTabs'
+  name: 'PhoneTabs',
+  data() {
+    return {
+      activeIndex: 0,
+      timerId: null,
+      motionQuery: null,
+      prefersReducedMotion: false,
+      isHoverPaused: false,
+      tabs: [
+        { id: 'build', title: 'Build words', src: buildSrc, alt: 'Build words game in pond' },
+        { id: 'conjugate', title: 'Conjugate verbs', src: gardenSrc, alt: 'Conjugate verbs rose garden' },
+        { id: 'match', title: 'Match vocabulary', src: matchSrc, alt: 'Match vocabulary lilies' }
+      ]
+    }
+  },
+  mounted() {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+      this.prefersReducedMotion = this.motionQuery.matches
+      if (typeof this.motionQuery.addEventListener === 'function') {
+        this.motionQuery.addEventListener('change', this.onMotionChange)
+      } else if (typeof this.motionQuery.addListener === 'function') {
+        this.motionQuery.addListener(this.onMotionChange)
+      }
+    }
+    this.startAuto()
+  },
+  beforeUnmount() {
+    this.stopAuto()
+    if (this.motionQuery) {
+      if (typeof this.motionQuery.removeEventListener === 'function') {
+        this.motionQuery.removeEventListener('change', this.onMotionChange)
+      } else if (typeof this.motionQuery.removeListener === 'function') {
+        this.motionQuery.removeListener(this.onMotionChange)
+      }
+    }
+  },
+  methods: {
+    onMotionChange(event) {
+      this.prefersReducedMotion = event.matches
+      if (this.prefersReducedMotion) {
+        this.stopAuto()
+      } else {
+        this.startAuto()
+      }
+    },
+    shouldAnimate() {
+      return !this.prefersReducedMotion && !this.isHoverPaused
+    },
+    startAuto() {
+      this.stopAuto()
+      if (!this.shouldAnimate()) return
+      if (typeof window === 'undefined') return
+      this.timerId = window.setInterval(() => {
+        this.activeIndex = (this.activeIndex + 1) % this.tabs.length
+      }, ROTATE_MS)
+    },
+    stopAuto() {
+      if (this.timerId !== null) {
+        clearInterval(this.timerId)
+        this.timerId = null
+      }
+    },
+    onMouseEnter() {
+      this.isHoverPaused = true
+      this.stopAuto()
+    },
+    onMouseLeave() {
+      this.isHoverPaused = false
+      this.startAuto()
+    },
+    selectTab(i) {
+      this.activeIndex = i
+      // Manual selection restarts the 4s cadence from now.
+      this.startAuto()
+    },
+    focusTab(i) {
+      const btns = this.$refs.tabButtons
+      const el = Array.isArray(btns) ? btns[i] : null
+      if (el && typeof el.focus === 'function') el.focus()
+    },
+    onTabKeydown(event, i) {
+      const last = this.tabs.length - 1
+      let next = null
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = i === last ? 0 : i + 1
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = i === 0 ? last : i - 1
+      else if (event.key === 'Home') next = 0
+      else if (event.key === 'End') next = last
+      if (next !== null) {
+        event.preventDefault()
+        this.selectTab(next)
+        this.focusTab(next)
+      }
+    },
+  }
 }
 </script>
 
@@ -95,8 +196,8 @@ export default {
     position: relative;
     display: flex;
     margin: 0;
-    min-height: 100vh;
-    min-height: 100svh;
+    height: 100vh;
+    height: 100svh;
     box-sizing: border-box;
     overflow: hidden;
     overflow-x: clip;
@@ -105,13 +206,6 @@ export default {
     color: var(--color-ink);
   }
 
-  /* Diagonal wave: same paint as the hero's first wave element
-     (::before) — texture + gradient — clipped by its polygon reflected
-     across the seam (vertical flip), so the wave reads as the hero
-     wave's mirror image and meets it at the top-right corner with 0px
-     gap. Block bg stays white (no chalkboard cover here); gradient runs
-     dark at the top to light at the bottom, continuing the hero's dark
-     bottom-right. */
   .phone-tabs::before {
     content: "";
     position: absolute;
@@ -179,6 +273,7 @@ export default {
     z-index: 1;
     display: grid;
     flex: 1;
+    min-height: 0;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     align-items: center;
     align-content: center;
@@ -224,10 +319,10 @@ export default {
     background: transparent;
     font: inherit;
     text-align: left;
-    cursor: default;
+    cursor: pointer;
   }
 
-  /* Stepped indentation, active T1 only (static, no rotation JS). */
+  /* Stepped indentation per mock offsets; active pill keeps its step. */
   .tab:nth-child(1) {
     margin-left: 0;
   }
@@ -248,20 +343,17 @@ export default {
     );
   }
 
+  .tab:focus-visible {
+    outline: 3px solid var(--color-lavender);
+    outline-offset: 3px;
+  }
+
   .tab__title {
     display: block;
     font-weight: 800;
     font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
     line-height: 1.25;
     color: var(--color-ink);
-  }
-
-  .tab__desc {
-    display: block;
-    margin-top: 0.15rem;
-    font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.1rem);
-    line-height: 1.4;
-    color: color-mix(in srgb, var(--color-ink) 72%, var(--color-wave-mid));
   }
 
   .more-card {
@@ -295,20 +387,34 @@ export default {
     justify-content: center;
   }
 
-  .phone {
-    width: clamp(380px, 30vw, 420px);
-    height: auto;
+  /* Stacked screens: fixed box (no layout shift), cross-fade 300ms.
+     Height-driven so the block stays exactly one viewport tall. */
+  .phone-stack {
+    position: relative;
+    height: min(80vh, 780px);
+    height: min(80svh, 780px);
     aspect-ratio: 800 / 1559;
-    object-fit: cover;
+    max-width: 100%;
   }
 
-  /* Preload the other two states without affecting layout. */
-  .preload {
+  .phone {
     position: absolute;
-    width: 1px;
-    height: 1px;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     opacity: 0;
-    pointer-events: none;
+    transition: opacity 300ms ease;
+  }
+
+  .phone.is-active {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .phone {
+    transition: none;
   }
 }
 </style>
