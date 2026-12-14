@@ -477,7 +477,7 @@ export default {
     position: relative;
     z-index: 3;
     max-width: none;
-    margin: 3.5rem 1rem 2rem;
+    margin: 3.5rem 1rem 0;
     padding: 2.5rem 1.5rem;
   }
 

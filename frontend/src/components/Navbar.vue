@@ -3,7 +3,7 @@
     <a href="#" class="brand">GatoLingo</a>
     <nav class="links" aria-label="Primary">
       <a href="#">ABOUT US</a>
-      <a href="#">CLIENTS</a>
+      <a href="#play-and-learn">PLAY AND LEARN</a>
     </nav>
     <a href="#" class="contact">Waiting List</a>
   </header>

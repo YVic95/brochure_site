@@ -6,6 +6,7 @@
         <Hero />
       </div>
       <PhoneTabs />
+      <PhoneTabsMobile />
     </main>
   </div>
 </template>
@@ -14,13 +15,15 @@
 import Navbar from './components/Navbar.vue'
 import Hero from './components/Hero.vue'
 import PhoneTabs from './components/PhoneTabs.vue'
+import PhoneTabsMobile from './components/PhoneTabsMobile.vue'
 
 export default {
   name: 'App',
   components: {
     Navbar,
     Hero,
-    PhoneTabs
+    PhoneTabs,
+    PhoneTabsMobile
   }
 }
 </script>
