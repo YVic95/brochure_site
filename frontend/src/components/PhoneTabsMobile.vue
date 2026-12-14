@@ -23,6 +23,7 @@
         @mouseleave="onMouseLeave"
         @touchstart.passive="onTouchStart"
         @touchend.passive="onTouchEnd"
+        @touchcancel.passive="onTouchEnd"
       >
         <button
           v-for="(tab, i) in tabs"
@@ -88,6 +89,7 @@ export default {
       prefersReducedMotion: false,
       isHoverPaused: false,
       isTouchPaused: false,
+      lastTouchTime: 0,
       tabs: [
         { id: 'build', title: 'Build words', src: buildSrc, alt: 'Build words game in pond' },
         { id: 'conjugate', title: 'Conjugate verbs', src: gardenSrc, alt: 'Conjugate verbs rose garden' },
@@ -144,6 +146,7 @@ export default {
       }
     },
     onMouseEnter() {
+      if (Date.now() - this.lastTouchTime < 800) return
       this.isHoverPaused = true
       this.stopAuto()
     },
@@ -152,6 +155,7 @@ export default {
       this.startAuto()
     },
     onTouchStart() {
+      this.lastTouchTime = Date.now()
       this.isTouchPaused = true
       this.stopAuto()
     },
@@ -248,12 +252,8 @@ export default {
   }
 
   .pill--active {
-    border-color: transparent;
-    background: color-mix(
-      in srgb,
-      var(--color-lavender) 18%,
-      var(--color-white)
-    );
+    border-color: var(--color-lavender);
+    background: var(--color-lavender);
   }
 
   .pill:focus-visible {
