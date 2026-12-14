@@ -323,6 +323,17 @@ export default {
   }
 }
 
+/* Very small phones (360px): tighten pills so the 2+1 wrap holds. */
+@media (max-width: 380px) {
+  .pill {
+    padding: 0.6rem 1rem;
+  }
+
+  .pill__title {
+    font-size: 0.9rem;
+  }
+}
+
 @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
   .phone {
     transition: none;
