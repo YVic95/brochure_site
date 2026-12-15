@@ -160,7 +160,7 @@ export default {
     },
     selectTab(i) {
       this.activeIndex = i
-      // Manual selection restarts the 4s cadence from now.
+      // Manual selection restarts the 3s cadence from now.
       this.startAuto()
     },
     focusTab(i) {
@@ -190,8 +190,10 @@ export default {
   display: none;
 }
 
-/* Desktop only: side-by-side, hidden below 1024px per ticket. */
-@media (min-width: 1024px) {
+/* Tablet + desktop: side-by-side, hidden below 769px per ticket.
+   Tablet (769–1023) gets compressed overrides in the block below;
+   desktop (>=1024) keeps the values defined here. */
+@media (min-width: 769px) {
   .phone-tabs {
     position: relative;
     display: flex;
@@ -413,7 +415,56 @@ export default {
   }
 }
 
-@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 769px) and (max-width: 1023px) {
+  /* Compressed tablet variant (issue #35): same 2-col grid, wave + cover
+     clip inherited from above; only sizes tighten so 769–1023 fits with
+     no horizontal scroll. Desktop (>=1024) untouched. */
+  .phone-tabs__inner {
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    padding: clamp(2rem, 4vw, 3.5rem) 5% clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .phone-tabs__content,
+  .phone-tabs__visual {
+    min-width: 0;
+  }
+
+  .phone-tabs__heading {
+    font-size: clamp(1.6rem, 1.1rem + 1.5vw, 2.3rem);
+  }
+
+  .tabs {
+    gap: clamp(0.6rem, 1vw, 0.9rem);
+    margin-top: clamp(1.25rem, 2vw, 2rem);
+  }
+
+  .tab {
+    min-height: 44px;
+    padding: 0.875rem 1.25rem;
+  }
+
+  /* Halved stepped indents vs desktop. */
+  .tab:nth-child(2) {
+    margin-left: clamp(0.75rem, 1.5vw, 1.625rem);
+  }
+
+  .tab:nth-child(3) {
+    margin-left: clamp(1.5rem, 3vw, 3.25rem);
+  }
+
+  .more-card {
+    margin-left: clamp(2rem, 4vw, 4.25rem);
+    padding: 0.875rem 1.25rem;
+  }
+
+  /* Compressed visual: same aspect, fixed box (no layout shift), 300ms fade inherited. */
+  .phone-stack {
+    height: min(68vh, 600px);
+    height: min(68svh, 600px);
+  }
+}
+
+@media (min-width: 769px) and (prefers-reduced-motion: reduce) {
   .phone {
     transition: none;
   }
