@@ -397,12 +397,8 @@ export default {
 
 }
 
-/* Tablet 769-1399: keep the cat centered as its height changes with the
-   viewport, then ease it toward the desktop position by 1400px. Using one
-   fluid rule avoids a position jump when the viewport changes orientation. */
+/* Tablet rezolutions */
 @media (max-width: 1399px) and (min-width: 769px) {
-  /* The capped top padding leaves less white space below the wave on
-     taller viewports; height thresholds below keep copy lines on white. */
   .hero-card {
     max-width: min(30rem, calc(30.4vw - 10px));
     padding-left: 4%;
@@ -657,6 +653,16 @@ export default {
     left: 47%;
     width: 38%;
     transform: scaleX(-1) rotate(-19deg);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 768px) {
+  .chalk-formula {
+    left: 25%;
+  }
+
+  .sticker-roses {
+    width: 18%;
   }
 }
 </style>
