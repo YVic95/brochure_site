@@ -13,7 +13,7 @@
       <p class="greeting">Say ¡Hola! to</p>
       <h1 class="title">Do&ntilde;a Gata</h1>
       <p class="subtitle">
-        and learn Spanish like never before!
+        and learn Spanish like<br class="tablet-subtitle-break" /> never before!
       </p>
     </div>
     <img class="hero-cat" src="../assets/cat.png" alt="Black cat sitting" />
@@ -182,6 +182,10 @@ export default {
   font-weight: 500;
   line-height: 1.35;
   color: var(--color-ink);
+}
+
+.tablet-subtitle-break {
+  display: none;
 }
 
 .board-art {
@@ -393,57 +397,129 @@ export default {
 
 }
 
-/* Tablet 769-1100: keep art clear of the cat, inside the wave clip,
-   table readable. All % so 1024 tracks the 1440 layout. Cat shifts
-   left with the narrowing wave to stay on the wedge edge. */
-@media (max-width: 1100px) and (min-width: 769px) {
+/* Tablet 769-1399: keep the cat centered as its height changes with the
+   viewport, then ease it toward the desktop position by 1400px. Using one
+   fluid rule avoids a position jump when the viewport changes orientation. */
+@media (max-width: 1399px) and (min-width: 769px) {
+  /* The capped top padding leaves less white space below the wave on
+     taller viewports; height thresholds below keep copy lines on white. */
+  .hero-card {
+    max-width: min(30rem, calc(30.4vw - 10px));
+    padding-left: 4%;
+  }
+
+  .greeting {
+    font-size: clamp(1.5rem, calc(3.2vw - 2svh + 27px), 3rem);
+  }
+
+  .title {
+    font-size: clamp(2.5rem, calc(3.2vw - 2svh + 43px), 4.5rem);
+  }
+
+  .subtitle {
+    font-size: clamp(1rem, calc(1.6vw - 0.34svh + 10px), 1.9rem);
+  }
+
   .hero-cat {
-    left: 43%;
+    left: calc(50vw - 31.6svh + 24px + clamp(0px, calc(42.7vw - 438px), 160px));
+  }
+
+  .chalk-date {
+    left: calc(56% - (1400px - 100vw) * 0.098);
   }
 
   .chalk-formula {
-    top: 18%;
-    left: 41%;
+    left: calc(39.5% - (1400px - 100vw) * 0.06);
   }
 
+  /* The rotation pulls the label across the clip edge at narrow widths;
+     ease a small rightward correction out as the board opens up. */
   .chalk-hotel {
-    top: 30%;
-    left: 44.5%;
+    left: calc(
+      43% - (1400px - 100vw) * 0.079 +
+      clamp(0px, calc(113px - 10.2vw), 34px)
+    );
+    font-size: clamp(1.5rem, calc(0.9rem + 1.7cqw), 2.6rem);
   }
 
   .chalk-madrid {
-    top: 44%;
-    left: 66%;
-  }
-
-  .chalk-table {
-    top: 1.5%;
-    left: 72.5%;
-    width: 24%;
-    max-width: 24%;
+    left: calc(64% - (1400px - 100vw) * 0.049);
   }
 
   .sticker-compass {
-    top: 22%;
-    left: 66%;
-    width: 4%;
+    left: calc(67% - (1400px - 100vw) * 0.049);
   }
+}
 
-  .sticker-girl-bed {
-    top: 53%;
-    left: 66.5%;
+@media (max-width: 1399px) and (min-width: 769px) and (min-height: 850px) {
+  .hero-card {
+    max-width: min(30rem, calc(29.5vw - 10px));
   }
+}
 
-  .sticker-train {
-    top: 72%;
-    left: 71.5%;
-    width: 18%;
+@media (max-width: 1399px) and (min-width: 769px) and (min-height: 900px) {
+  .hero-card {
+    max-width: min(30rem, calc(28.6vw - 10px));
   }
+}
 
-  .sticker-house {
-    top: 44%;
-    left: 87%;
-    width: 9.5%;
+@media (max-width: 1399px) and (min-width: 769px) and (min-height: 950px) {
+  .hero-card {
+    max-width: min(30rem, calc(27.7vw - 10px));
+  }
+}
+
+@media (max-width: 1399px) and (min-width: 769px) and (min-height: 1000px) {
+  .hero-card {
+    max-width: min(30rem, calc(26.8vw - 10px));
+  }
+}
+
+@media (max-width: 1399px) and (min-width: 769px) and (min-height: 1050px) {
+  .hero-card {
+    max-width: min(30rem, calc(26vw - 10px));
+  }
+}
+
+@media (max-width: 1399px) and (min-width: 769px) and (min-height: 1100px) {
+  .hero-card {
+    max-width: min(30rem, calc(25.1vw - 10px));
+  }
+}
+
+@media (max-width: 1399px) and (min-width: 769px) and (min-height: 1150px) {
+  .hero-card {
+    max-width: min(30rem, calc(24.4vw - 10px));
+  }
+}
+
+@media (max-width: 1399px) and (min-width: 769px) and (min-height: 1200px) {
+  .hero-card {
+    max-width: min(30rem, calc(23.7vw - 10px));
+  }
+}
+
+@media (max-width: 1399px) and (min-width: 769px) and (min-height: 1250px) {
+  .hero-card {
+    max-width: min(30rem, calc(23vw - 10px));
+  }
+}
+
+@media (max-width: 1399px) and (min-width: 769px) and (min-height: 1300px) {
+  .hero-card {
+    max-width: min(30rem, calc(22.2vw - 10px));
+  }
+}
+
+@media (max-width: 1399px) and (min-width: 769px) and (min-height: 1350px) {
+  .hero-card {
+    max-width: min(30rem, calc(21.6vw - 10px));
+  }
+}
+
+@media (max-width: 1025px) and (min-width: 769px) {
+  .tablet-subtitle-break {
+    display: inline;
   }
 }
 
