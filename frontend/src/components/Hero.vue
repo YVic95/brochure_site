@@ -550,7 +550,7 @@ export default {
     z-index: 3;
     max-width: none;
     margin: 3.5rem 1rem 0;
-    padding: 2.5rem 1.5rem;
+    padding: 2.5rem 1.5rem 1.5rem;
   }
 
   .greeting {
@@ -563,6 +563,7 @@ export default {
 
   .subtitle {
     font-size: 1.3rem;
+    margin-bottom: 0;
   }
 
   .hero-cat {
