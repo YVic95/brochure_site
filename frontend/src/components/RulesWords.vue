@@ -172,10 +172,10 @@ export default {
   min-height: 0;
   display: flex;
   background-color: #303030;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  background-repeat: repeat;
+  background-image: url('../assets/chalkboard_black_texture.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   box-shadow: inset 0 0 22px 4px #000b, 0 0 0 2px #0005;
 }
 
