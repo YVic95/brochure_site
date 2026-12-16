@@ -34,23 +34,37 @@ export default {
 
 <style scoped>
 .rules-words {
-  background: var(--color-wave-mid);
+  height: 100vh;
+  height: 100svh;
+  box-sizing: border-box;
+  overflow: clip;
+  background-color: var(--color-wave-low);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.4'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--color-wave-top) 20%, var(--color-wave-mid) 45%, var(--color-wave-low) 100%);
+  background-size: 180px 180px, 100% 100%;
+  background-repeat: repeat, no-repeat;
   font-family: var(--font-sans);
   scroll-snap-align: start;
 }
 
 .wrap {
   max-width: 980px;
+  height: 100%;
   margin: 0 auto;
-  padding: 72px 32px 80px;
+  padding: 26px 32px 80px;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
 }
 
 .heads {
+  position: relative;
+  z-index: 1;
+  flex: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px;
-  margin-bottom: 36px;
   color: #15142a;
 }
 
@@ -60,11 +74,15 @@ export default {
   line-height: 1.18;
   font-weight: 800;
   text-wrap: balance;
+  color: #fff;
+  -webkit-text-stroke: 1px #000;
+  paint-order: stroke fill;
 }
 
 .hang {
   position: relative;
-  height: 60px;
+  flex: none;
+  height: 25px;
   width: 60%;
   margin: 0 auto;
 }
@@ -94,6 +112,11 @@ export default {
 .frame {
   --w: 30px;
   position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
   padding: var(--w);
   filter: drop-shadow(0 28px 30px rgba(30, 18, 8, 0.45));
 }
@@ -145,23 +168,37 @@ export default {
 .board {
   position: relative;
   z-index: 1;
+  flex: 1;
+  min-height: 0;
   display: flex;
-  background: #2b2e30;
+  background-color: #303030;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  background-repeat: repeat;
   box-shadow: inset 0 0 22px 4px #000b, 0 0 0 2px #0005;
 }
 
 .board img {
   display: block;
   width: 50%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
 }
 
 .board img + img {
   border-left: 2px solid #0007;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 768px) {
+  .rules-words {
+    height: auto;
+    overflow: visible;
+  }
+
   .wrap {
+    height: auto;
+    display: block;
     padding: 40px 18px 56px;
   }
 
@@ -172,6 +209,7 @@ export default {
 
   .frame {
     --w: 18px;
+    display: block;
   }
 
   .board {
@@ -180,6 +218,7 @@ export default {
 
   .board img {
     width: 100%;
+    height: auto;
   }
 
   .board img + img {
