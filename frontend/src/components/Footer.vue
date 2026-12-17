@@ -1,8 +1,6 @@
 <template>
-  <section class="waiting-list" aria-label="Waiting list">
-    <a class="cta" href="#">Waiting List</a>
-  </section>
   <footer class="footer">
+    <div class="wave-backdrop" aria-hidden="true"></div>
     <svg
       class="wave"
       aria-hidden="true"
@@ -12,37 +10,23 @@
     >
       <defs>
         <linearGradient id="footer-wave-back" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
-          <stop offset="0" style="stop-color: var(--color-wave-top)" />
-          <stop offset="1" style="stop-color: var(--color-wave-mid)" />
+          <stop offset="0" style="stop-color: var(--color-wave-top); stop-opacity: .92" />
+          <stop offset="1" style="stop-color: var(--color-wave-mid); stop-opacity: .82" />
         </linearGradient>
-        <linearGradient id="footer-wave-front" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
-          <stop offset="0" style="stop-color: var(--color-wave-mid)" />
-          <stop offset="1" style="stop-color: var(--color-wave-low)" />
-        </linearGradient>
-        <clipPath id="footer-wave-back-clip" clipPathUnits="objectBoundingBox">
-          <!-- Even-odd: back path minus front path, so back grain only
-               lands on the visible back strip (no double grain on front). -->
+        <clipPath id="footer-wave-top-clip" clipPathUnits="objectBoundingBox">
           <path
             clip-rule="evenodd"
-            d="M0 .7C.203125 1 .328125 .1 .546875 .25S.859375 .8 1 .2V1H0Z M0 .92C.203125 1.22 .328125 .34 .546875 .49S.859375 1.02 1 .44V1H0Z"
+            d="M0 0H1V1H0ZM0 .8C.203125 1 .328125 .4 .546875 .5S.859375 .8667 1 .4667V1H0Z"
           />
-        </clipPath>
-        <clipPath id="footer-wave-front-clip" clipPathUnits="objectBoundingBox">
-          <path d="M0 .92C.203125 1.22 .328125 .34 .546875 .49S.859375 1.02 1 .44V1H0Z" />
         </clipPath>
       </defs>
       <path
-        d="M0 70C260 100 420 10 700 25S1100 80 1280 20V100H0Z"
+        d="M0 70C260 100 420 10 700 25S1100 80 1280 20C1100 102 980 64 700 49C420 34 260 122 0 92Z"
         fill="url(#footer-wave-back)"
       />
-      <path
-        d="M0 92C260 122 420 34 700 49S1100 102 1280 44V100H0Z"
-        fill="url(#footer-wave-front)"
-      />
     </svg>
-    <div class="wave-grain wave-grain-back" aria-hidden="true"></div>
-    <div class="wave-grain wave-grain-front" aria-hidden="true"></div>
     <div class="footer-body">
+      <a class="cta" href="#">Waiting List</a>
       <div class="footer-top">
         <div class="brand">
           <p class="wordmark">GatoLingo</p>
@@ -122,16 +106,11 @@ export default {
 </script>
 
 <style scoped>
-.waiting-list {
-  display: flex;
-  justify-content: center;
-  padding: 64px 24px 24px;
-  background: var(--color-white);
-  font-family: var(--font-sans);
-}
-
+/* Waiting List pill at the top of the footer body: dark pill on the
+   light texture keeps the reference contrast and brightness hover. */
 .cta {
   display: inline-flex;
+  align-self: center;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
@@ -157,66 +136,53 @@ export default {
   outline-offset: 3px;
 }
 
+/* Footer is exempt from the page's mandatory scroll-snap (#43): no snap
+   point of its own (App's .rules-footer wrapper owns the snap range). */
 .footer {
+  scroll-snap-align: none;
   --footer-wave-h: clamp(56px, 7.8vw, 100px);
   position: relative;
-  background: var(--color-white);
-  color: var(--color-white);
+  color: var(--color-footer-cta);
   font-family: var(--font-sans);
+  background-color: var(--color-footer-tagline);
+  background-image: url('../assets/footer-texture.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.wave {
-  display: block;
-  width: 100%;
-  height: var(--footer-wave-h);
-  /* Overlap the body by 1px so no subpixel hairline of the white footer
-     background can show between the wave's bottom edge and the body. */
-  margin-bottom: -1px;
-}
-
-/* Standard grain clipped to each wave layer (same technique as Hero).
-   Both tiles start at the footer top, so the grain phase is continuous
-   across the back/front boundary. */
-.wave-grain {
+.wave-backdrop {
   position: absolute;
-  top: 0;
+  top: calc(var(--footer-wave-h) * -0.5);
   left: 0;
   width: 100%;
-  height: var(--footer-wave-h);
+  height: calc(var(--footer-wave-h) * 1.5);
   pointer-events: none;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.4'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  background-repeat: repeat;
-}
-
-.wave-grain-back {
-  clip-path: url(#footer-wave-back-clip);
-}
-
-.wave-grain-front {
-  clip-path: url(#footer-wave-front-clip);
-}
-
-/* The front gradient completes at wave-low at the wave's bottom edge, so
-   the body holds wave-low from its top: same colour at the seam, and the
-   agreed text colours keep WCAG AA contrast on it. The grain tile is
-   shifted up by the wave height (minus the 1px overlap) so the same
-   tile continues seamlessly. */
-.footer-body {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  padding: 24px 7% 32px;
-  color: var(--color-white);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 33.333%);
+  mask-image: linear-gradient(180deg, transparent 0%, black 33.333%);
   background-color: var(--color-wave-low);
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.4'/%3E%3C/svg%3E"),
     linear-gradient(180deg, var(--color-wave-low) 0%, var(--color-wave-low) 100%);
   background-size: 180px 180px, 100% 100%;
   background-repeat: repeat, no-repeat;
-  background-position: 0 calc(1px - var(--footer-wave-h)), 0 0;
+  clip-path: url(#footer-wave-top-clip);
+}
+
+.wave {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--footer-wave-h);
+  margin-bottom: -1px;
+}
+
+/* Body is transparent: the footer's single texture layer is continuous. */
+.footer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 24px 7% 32px;
 }
 
 .footer-top {
@@ -243,7 +209,7 @@ export default {
 .tagline {
   margin: 0;
   font-size: 17px;
-  color: var(--color-footer-tagline);
+  color: var(--color-wave-low);
 }
 
 .footer-nav {
@@ -262,14 +228,15 @@ export default {
 }
 
 .footer-nav a:hover,
-.bottom-bar a:hover {
-  color: var(--color-footer-tagline);
+.bottom-bar a:hover,
+.social:hover {
+  color: var(--color-footer-divider);
 }
 
 .footer-nav a:focus-visible,
 .social:focus-visible,
 .bottom-bar a:focus-visible {
-  outline: 3px solid var(--color-footer-tagline);
+  outline: 3px solid var(--color-footer-cta);
   outline-offset: 3px;
 }
 
@@ -287,13 +254,9 @@ export default {
   height: 48px;
   border: 1px solid var(--color-footer-social-border);
   border-radius: 50%;
-  color: var(--color-white);
+  color: var(--color-footer-cta);
   text-decoration: none;
   transition: color .2s ease;
-}
-
-.social:hover {
-  color: var(--color-footer-tagline);
 }
 
 .social svg {
@@ -305,10 +268,10 @@ export default {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
-  border-top: 1px solid var(--color-footer-divider);
+  border-top: 1px solid var(--color-footer-social-border);
   padding-top: 20px;
   font-size: 14px;
-  color: var(--color-footer-bottom-text);
+  color: var(--color-footer-cta);
 }
 
 @media (max-width: 768px) {

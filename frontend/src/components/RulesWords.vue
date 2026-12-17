@@ -45,7 +45,7 @@ export default {
   background-size: 180px 180px, 100% 100%;
   background-repeat: repeat, no-repeat;
   font-family: var(--font-sans);
-  scroll-snap-align: start;
+  scroll-snap-align: none;
 }
 
 .wrap {

@@ -7,7 +7,10 @@
       </div>
       <PhoneTabs />
       <PhoneTabsMobile />
-      <RulesWords />
+      <div class="rules-footer-wrap">
+        <RulesWords />
+        <Footer />
+      </div>
     </main>
   </div>
 </template>
@@ -18,6 +21,7 @@ import Hero from './components/Hero.vue'
 import PhoneTabs from './components/PhoneTabs.vue'
 import PhoneTabsMobile from './components/PhoneTabsMobile.vue'
 import RulesWords from './components/RulesWords.vue'
+import Footer from './components/Footer.vue'
 
 export default {
   name: 'App',
@@ -26,7 +30,8 @@ export default {
     Hero,
     PhoneTabs,
     PhoneTabsMobile,
-    RulesWords
+    RulesWords,
+    Footer
   }
 }
 </script>
@@ -47,6 +52,12 @@ main {
   flex-direction: column;
   flex: 1;
   min-height: 0;
+}
+
+/* RulesWords + footer share one oversized snap area */
+.rules-footer-wrap {
+  height: auto;
+  scroll-snap-align: start;
 }
 
 /* First screen: header + hero fill exactly one viewport height. */
