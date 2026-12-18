@@ -2,9 +2,10 @@
   <header class="navbar">
     <a href="#" class="brand">GatoLingo</a>
     <nav class="links" aria-label="Primary">
-      <a href="#intro-video">WATCH VIDEO LESSONS</a>
+      <a href="#intro-video">VIDEO LESSONS</a>
       <a href="#play-and-learn">PLAY AND LEARN</a>
-      <a href="#rules-words">PRACTICE RULES AND WORDS</a>
+      <a href="#rules-words">PRACTICE</a>
+      <a href="#">PRIVACY POLICY</a>
     </nav>
     <a href="#" class="contact">Waiting List</a>
   </header>
@@ -113,10 +114,11 @@ export default {
   color: var(--color-white);
 }
 
-@media (min-width: 769px) and (max-width: 1200px) {
+@media (min-width: 769px) and (max-width: 1400px) {
   .navbar {
-    grid-template-columns: 1fr auto;
-    gap: 0.75rem 1rem;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    gap: 0.35rem clamp(0.5rem, 1.2vw, 1rem);
+    padding: 1.2rem clamp(1rem, 3vw, 3rem);
   }
 
   .brand {
@@ -125,15 +127,16 @@ export default {
   }
 
   .contact {
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 1;
+    padding: 0.55rem 1rem;
   }
 
   .links {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.5rem;
+    grid-column: 2;
+    grid-row: 1;
+    flex-wrap: nowrap;
+    gap: clamp(0.5rem, 1vw, 0.9rem);
   }
 }
 

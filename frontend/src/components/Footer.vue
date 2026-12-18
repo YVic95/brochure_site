@@ -32,11 +32,6 @@
           <p class="wordmark">GatoLingo</p>
           <p class="tagline">Learn Spanish with Doña Gata.</p>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="#">About us</a>
-          <a href="#">Clients</a>
-          <a href="#">Privacy Policy</a>
-        </nav>
         <div class="socials">
           <a href="#" aria-label="Instagram" class="social">
             <svg
@@ -212,28 +207,17 @@ export default {
   color: var(--color-wave-low);
 }
 
-.footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.footer-nav a,
 .bottom-bar a {
   color: inherit;
   text-decoration: none;
   transition: color .2s ease;
 }
 
-.footer-nav a:hover,
 .bottom-bar a:hover,
 .social:hover {
   color: var(--color-footer-divider);
 }
 
-.footer-nav a:focus-visible,
 .social:focus-visible,
 .bottom-bar a:focus-visible {
   outline: 3px solid var(--color-footer-cta);
@@ -283,10 +267,6 @@ export default {
 
   .brand {
     align-items: center;
-  }
-
-  .footer-nav {
-    justify-content: center;
   }
 
   .socials {
