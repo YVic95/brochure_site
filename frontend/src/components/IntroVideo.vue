@@ -122,7 +122,8 @@ export default {
 
 <style scoped>
 /* Desktop split (>=1024px): video left, text right, one snap screen.
-   Tablet/mobile stacking lands in ticket 4. */
+   Tablet (769-1023px) compressed below; mobile (<=768px) stacked
+   video-first, filling the viewport height. Single SFC throughout. */
 .intro-video {
   position: relative;
   display: flex;
@@ -288,19 +289,67 @@ export default {
   outline-offset: 3px;
 }
 
+@media (min-width: 1024px) {
+  .intro-video__inner {
+    transform: scale(1.12);
+  }
+}
+
+/* Tablet (769-1023px): compressed desktop split, PhoneTabs tablet
+   precedent. Desktop (>=1024px) values above are untouched. */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .intro-video__inner {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.25rem, 3.5vw, 2.25rem);
+    padding: clamp(2rem, 4vw, 3.5rem) 5%;
+  }
+
+  .intro-video__visual {
+    flex: none;
+    width: min(100%, 45rem, calc(120svh - 500px));
+  }
+
+  .intro-video__content {
+    flex: none;
+    width: min(100%, 45rem);
+  }
+
+  /* Type clamps tighten vs the base values in-range and land within
+     ~2px of them at both boundaries (35.2px at 768px, 41.6px at 1024px),
+     so resizing across a breakpoint shows no abrupt jump. */
+  .intro-video__heading {
+    font-size: clamp(1.6rem, 1.3rem + 1.85vw, 2.59rem);
+  }
+
+  .intro-video__body {
+    font-size: clamp(0.95rem, 0.65rem + 0.85vw, 1.25rem);
+  }
+
+  /* Keep the Footer .cta 18px/64px type at every width; only the pill's
+     horizontal padding tightens so it fits the narrower text column. */
+  .intro-video__cta {
+    align-self: center;
+    padding: 0 clamp(1.5rem, 3vw, 2.5rem);
+  }
+}
+
 @media (max-width: 768px) {
   .intro-video {
     margin-top: 0;
+    height: 100vh;
+    height: 100svh;
   }
 
   .intro-video__wave--top,
   .intro-video__wave-grain--top {
-    top: 0;
+    top: -12px;
   }
 
   .intro-video__wave--bottom,
   .intro-video__wave-grain--bottom {
-    bottom: 0;
+    bottom: -12px;
   }
 
   .intro-video__wave-grain--bottom {
@@ -312,11 +361,44 @@ export default {
     height: 80px;
   }
 
-  /* Keep content clear of the reduced ribbons; the final mobile padding
-     rhythm lands with stacking in ticket 4. */
+  /* Single-column stack, video first (DOM order), centred in the
+     full-viewport block: top/bottom padding (6rem > 80px ribbon) keeps
+     stacked content clear of both ribbons.
+     scroll-snap-align:start is inherited from the base rule. */
   .intro-video__inner {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: clamp(2.25rem, calc(5.8rem - 7.6vw), 4rem);
     padding-top: 6rem;
     padding-bottom: 6rem;
+  }
+
+  .intro-video__body {
+    margin-top: clamp(1.5rem, calc(3rem - 4vw), 1.75rem);
+  }
+
+  .intro-video__visual {
+    flex: none;
+    width: 100%;
+  }
+
+  .intro-video__content {
+    flex: none;
+  }
+
+  /* Footer .cta horizontal padding (56px) would overflow narrow columns. */
+  .intro-video__cta {
+    align-self: center;
+    max-width: 100%;
+    margin-top: clamp(1.5rem, calc(3rem - 3.125vw), 2.25rem);
+    padding: 0 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-video__cta {
+    transition: none;
   }
 }
 </style>
