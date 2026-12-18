@@ -1,5 +1,5 @@
 <template>
-  <section class="rules-words" aria-label="Rules and Words">
+  <section id="rules-words" class="rules-words" aria-label="Rules and Words">
     <div class="wrap">
       <div class="heads">
         <h2>Practice the rules until you know them by heart, with no extra effort.</h2>

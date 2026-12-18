@@ -6,8 +6,10 @@
         <Hero />
       </div>
       <IntroVideo />
-      <PhoneTabs />
-      <PhoneTabsMobile />
+      <div id="play-and-learn">
+        <PhoneTabs />
+        <PhoneTabsMobile />
+      </div>
       <div class="rules-footer-wrap">
         <RulesWords />
         <Footer />

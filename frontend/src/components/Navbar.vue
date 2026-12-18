@@ -2,8 +2,9 @@
   <header class="navbar">
     <a href="#" class="brand">GatoLingo</a>
     <nav class="links" aria-label="Primary">
-      <a href="#">ABOUT US</a>
+      <a href="#intro-video">WATCH VIDEO LESSONS</a>
       <a href="#play-and-learn">PLAY AND LEARN</a>
+      <a href="#rules-words">PRACTICE RULES AND WORDS</a>
     </nav>
     <a href="#" class="contact">Waiting List</a>
   </header>
@@ -110,6 +111,30 @@ export default {
 .contact:hover {
   background: transparent;
   color: var(--color-white);
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .navbar {
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem 1rem;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .contact {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
 }
 
 @media (max-width: 768px) {

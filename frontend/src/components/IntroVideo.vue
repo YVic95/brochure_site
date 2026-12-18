@@ -1,5 +1,5 @@
 <template>
-  <section class="intro-video" aria-label="Welcome video">
+  <section id="intro-video" class="intro-video" aria-label="Welcome video">
     <svg class="intro-video__wave-defs" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient

@@ -1,6 +1,5 @@
 <template>
   <section
-    id="play-and-learn"
     class="phone-tabs-mobile"
     aria-label="Play and Learn"
   >
