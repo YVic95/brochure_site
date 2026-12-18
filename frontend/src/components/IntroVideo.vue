@@ -308,7 +308,7 @@ export default {
 
   .intro-video__visual {
     flex: none;
-    width: min(100%, 45rem, calc(120svh - 500px));
+    width: min(100%, clamp(18rem, calc(120svh - 500px), 45rem));
   }
 
   .intro-video__content {
@@ -391,6 +391,30 @@ export default {
     max-width: 100%;
     margin-top: clamp(1.5rem, calc(3rem - 3.125vw), 2.25rem);
     padding: 0 2rem;
+  }
+}
+
+/* Let unusually short viewports grow the snap section instead of clipping
+   the centered stack beneath its fixed-height ribbons. */
+@media (max-width: 768px) and (max-height: 620px) {
+  .intro-video {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .intro-video__inner {
+    min-height: max-content;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1023px) and (max-height: 620px) {
+  .intro-video {
+    height: auto;
+    min-height: 660px;
+  }
+
+  .intro-video__inner {
+    min-height: max-content;
   }
 }
 
