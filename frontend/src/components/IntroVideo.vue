@@ -338,8 +338,6 @@ export default {
 @media (max-width: 768px) {
   .intro-video {
     margin-top: 0;
-    height: 100vh;
-    height: 100svh;
   }
 
   .intro-video__wave--top,
