@@ -5,6 +5,7 @@
         <Navbar />
         <Hero />
       </div>
+      <IntroVideo />
       <PhoneTabs />
       <PhoneTabsMobile />
       <div class="rules-footer-wrap">
@@ -18,6 +19,7 @@
 <script>
 import Navbar from './components/Navbar.vue'
 import Hero from './components/Hero.vue'
+import IntroVideo from './components/IntroVideo.vue'
 import PhoneTabs from './components/PhoneTabs.vue'
 import PhoneTabsMobile from './components/PhoneTabsMobile.vue'
 import RulesWords from './components/RulesWords.vue'
@@ -28,6 +30,7 @@ export default {
   components: {
     Navbar,
     Hero,
+    IntroVideo,
     PhoneTabs,
     PhoneTabsMobile,
     RulesWords,
