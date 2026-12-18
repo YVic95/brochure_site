@@ -6,10 +6,6 @@
   >
     <div class="phone-tabs-mobile__inner">
       <h2 class="phone-tabs-mobile__heading">
-        <span class="phone-tabs-mobile__heading-dark"
-          >Spanish grammar and vocabulary are the foundation.</span
-        >
-        <br />
         <span class="phone-tabs-mobile__heading-light">
           Our relaxing ambient games turn them into something you&rsquo;ll
           look forward to.</span

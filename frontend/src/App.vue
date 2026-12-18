@@ -1,7 +1,7 @@
 <template>
   <div class="page">
     <main>
-      <div class="first-screen">
+      <div class="hero-board-block">
         <Navbar />
         <Hero />
       </div>
@@ -61,7 +61,7 @@ main {
 }
 
 /* First screen: header + hero fill exactly one viewport height. */
-.first-screen {
+.hero-board-block {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
