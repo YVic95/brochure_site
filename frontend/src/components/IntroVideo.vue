@@ -1,5 +1,78 @@
 <template>
   <section class="intro-video" aria-label="Welcome video">
+    <svg class="intro-video__wave-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient
+          id="intro-video-wave-top-gradient"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="1260"
+          y2="0"
+        >
+          <stop offset="0.2" style="stop-color: var(--color-wave-top)" />
+          <stop offset="0.45" style="stop-color: var(--color-wave-mid)" />
+          <stop offset="1" style="stop-color: var(--color-wave-low)" />
+        </linearGradient>
+        <linearGradient
+          id="intro-video-wave-bottom-gradient"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="1260"
+          y2="0"
+        >
+          <stop offset="0.2" style="stop-color: var(--color-wave-top)" />
+          <stop offset="0.45" style="stop-color: var(--color-wave-mid)" />
+          <stop offset="1" style="stop-color: var(--color-wave-low)" />
+        </linearGradient>
+        <clipPath id="intro-video-wave-top-clip" clipPathUnits="objectBoundingBox">
+          <path
+            d="M 0 0.777778 C 0.173611 0.444444 0.388889 1 0.625 0.722222 C 0.798611 0.611111 0.916667 0.388889 1 0.377778 L 1 0.144444 C 0.916667 0.022222 0.798611 0.188889 0.625 0.377778 C 0.388889 0.655556 0.173611 0.111111 0 0.433333 Z"
+          />
+        </clipPath>
+        <clipPath id="intro-video-wave-bottom-clip" clipPathUnits="objectBoundingBox">
+          <path
+            d="M 0 0.222222 C 0.173611 0.555556 0.388889 0 0.625 0.277778 C 0.798611 0.388889 0.916667 0.611111 1 0.622222 L 1 0.855556 C 0.916667 0.977778 0.798611 0.811111 0.625 0.622222 C 0.388889 0.344444 0.173611 0.888889 0 0.566667 Z"
+          />
+        </clipPath>
+      </defs>
+    </svg>
+    <svg
+      class="intro-video__wave intro-video__wave--top"
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 1440 180"
+      preserveAspectRatio="none"
+    >
+      <!-- Top edge rises to the section seam at x=1260 (88%), where the
+           hero's purple wave border exits its bottom edge, so the border
+           waves in and continues into this ribbon. -->
+      <path
+        d="M0,140 C250,80 560,180 900,130 C1150,110 1320,70 1440,68 L1440,26 C1320,4 1150,34 900,68 C560,118 250,20 0,78 Z"
+        fill="url(#intro-video-wave-top-gradient)"
+      />
+    </svg>
+    <div
+      class="intro-video__wave-grain intro-video__wave-grain--top"
+      aria-hidden="true"
+    ></div>
+    <svg
+      class="intro-video__wave intro-video__wave--bottom"
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 1440 180"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M0,40 C250,100 560,0 900,50 C1150,70 1320,110 1440,112 L1440,154 C1320,176 1150,146 900,112 C560,62 250,160 0,102 Z"
+        fill="url(#intro-video-wave-bottom-gradient)"
+      />
+    </svg>
+    <div
+      class="intro-video__wave-grain intro-video__wave-grain--bottom"
+      aria-hidden="true"
+    ></div>
     <div class="intro-video__inner">
       <div class="intro-video__visual">
         <img :src="placeholderSrc" alt="Welcome video preview" />
@@ -49,11 +122,12 @@ export default {
 
 <style scoped>
 /* Desktop split (>=1024px): video left, text right, one snap screen.
-   Tablet/mobile stacking lands in ticket 4; wave ribbons (ticket 3)
-   layer in absolutely against this relative section, below __inner. */
+   Tablet/mobile stacking lands in ticket 4. */
 .intro-video {
   position: relative;
   display: flex;
+  /* Overlap the hero slightly so antialiasing cannot leave a hairline seam. */
+  margin-top: -2px;
   height: 100vh;
   height: 100svh;
   box-sizing: border-box;
@@ -62,6 +136,52 @@ export default {
   background: var(--color-white);
   font-family: var(--font-sans);
   color: var(--color-intro-body);
+}
+
+.intro-video__wave-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Purple wave ribbons */
+.intro-video__wave {
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 150px;
+  pointer-events: none;
+}
+
+.intro-video__wave--top {
+  top: -22px;
+}
+
+.intro-video__wave--bottom {
+  bottom: -22px;
+}
+
+.intro-video__wave-grain {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  background-repeat: repeat;
+}
+
+.intro-video__wave-grain--top {
+  top: -22px;
+  clip-path: url(#intro-video-wave-top-clip);
+}
+
+.intro-video__wave-grain--bottom {
+  bottom: -22px;
+  clip-path: url(#intro-video-wave-bottom-clip);
+  background-position: 0 calc(100svh - 22px);
 }
 
 .intro-video__inner {
@@ -166,5 +286,37 @@ export default {
 .intro-video__cta:focus-visible {
   outline: 3px solid var(--color-footer-cta);
   outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .intro-video {
+    margin-top: 0;
+  }
+
+  .intro-video__wave--top,
+  .intro-video__wave-grain--top {
+    top: 0;
+  }
+
+  .intro-video__wave--bottom,
+  .intro-video__wave-grain--bottom {
+    bottom: 0;
+  }
+
+  .intro-video__wave-grain--bottom {
+    background-position: 0 100svh;
+  }
+
+  .intro-video__wave,
+  .intro-video__wave-grain {
+    height: 80px;
+  }
+
+  /* Keep content clear of the reduced ribbons; the final mobile padding
+     rhythm lands with stacking in ticket 4. */
+  .intro-video__inner {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
 }
 </style>
